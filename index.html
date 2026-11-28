@@ -1074,7 +1074,38 @@
     }
     .btn-flip:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.02); }
 
-    .card-hint { margin-top: 14px; font-size: 0.78rem; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+    .card-hint { margin-top: 10px; font-size: 0.76rem; color: var(--text-dim); display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+    /* Foldy Hinged Glass Pane & Material Controls (InsaneArts/foldy MIT) */
+    .foldy-container {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d; touch-action: pan-y;
+    }
+    .foldy-pane {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      backface-visibility: hidden; border-radius: 28px; overflow: hidden;
+    }
+    .foldy-optics-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      border-radius: 28px; z-index: 20;
+    }
+    .foldy-controls {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; margin-top: 14px; width: 100%; max-width: 420px;
+    }
+    .foldy-material-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+    }
+    .foldy-mat-btn {
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .foldy-mat-btn:hover { color: #fafafa; border-color: rgba(255, 255, 255, 0.2); }
+    .foldy-mat-btn.active { background: #fafafa; color: #09090b; border-color: #fafafa; font-weight: 600; }
+    .foldy-credit-link { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+    .foldy-credit-link:hover { color: #fafafa; }
 
     /* Back Face List */
     .wp-stack-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
@@ -1718,104 +1749,121 @@
         </div>
       </div>
 
-      <!-- 3D Interactive Profile Card -->
+      <!-- Foldy Hinged Interactive Profile Card -->
       <div class="profile-3d-wrapper">
-        <div class="card-3d" id="interactive-card">
-          
-          <!-- Front Face -->
-          <div class="card-face card-face-front">
-            <div class="card-glare" id="card-glare"></div>
+        <div class="card-3d" id="interactive-card" style="perspective: 1400px;">
+          <div class="foldy-container" id="foldy-container">
 
-            <div class="card-header-3d depth-1" style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="developer-id-tag">Full Stack // 2026</span>
-              <div class="wp-react-duo">
-                <span class="badge-icon badge-react" title="React.js">⚛</span>
-                <span class="badge-icon badge-sf" title="Salesforce">⚡</span>
-                <span class="badge-icon badge-bi" title="Power BI">📊</span>
-                <span class="badge-icon badge-wp" title="WordPress">W</span>
+            <!-- Destination Face (Back / Multi-Domain Stack) -->
+            <div class="foldy-pane foldy-destination" id="foldy-dest-pane" style="transform-origin: left center; opacity: 0.25; z-index: 1; pointer-events: none;">
+              <div class="card-face card-face-back" style="transform: none; position: relative; height: 100%;">
+                <div class="back-header depth-1" style="text-align:center;">
+                  <h3 style="color:#fafafa; font-size:1.15rem; font-weight:600;">Multi-Domain Stack</h3>
+                  <p style="font-size:0.75rem; color:var(--text-muted);">React, Salesforce, AI/ML & BI Analytics</p>
+                </div>
+
+                <div class="wp-stack-list depth-2">
+                  <div class="wp-stack-item">
+                    <span class="wp-stack-item-icon" style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:#a1a1aa;">SF</span>
+                    <div class="wp-stack-item-text">
+                      <h4>Salesforce Architecture</h4>
+                      <p>Lightning Web Components (LWC), Apex, SOQL & Flows.</p>
+                    </div>
+                  </div>
+                  <div class="wp-stack-item">
+                    <span class="wp-stack-item-icon" style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:#a1a1aa;">AI</span>
+                    <div class="wp-stack-item-text">
+                      <h4>AI/ML & Computer Vision</h4>
+                      <p>LSTM Deep Learning, Chest X-ray CNN, and GenAI Chatbots.</p>
+                    </div>
+                  </div>
+                  <div class="wp-stack-item">
+                    <span class="wp-stack-item-icon" style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:#a1a1aa;">BI</span>
+                    <div class="wp-stack-item-text">
+                      <h4>Power BI Executive Analytics</h4>
+                      <p>DAX modeling, Star Schema, Power Query ETL, and HR Dashboards.</p>
+                    </div>
+                  </div>
+                  <div class="wp-stack-item">
+                    <span class="wp-stack-item-icon" style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:#a1a1aa;">WP</span>
+                    <div class="wp-stack-item-text">
+                      <h4>React & WordPress Ecosystem</h4>
+                      <p>Gutenberg blocks, Headless REST API, and RBAC dashboards.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer-3d depth-2">
+                  <button class="btn-flip" id="card-unflip-btn" type="button">
+                    <span>← Back to Overview</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="avatar-center depth-3">
-              <div class="avatar-sphere">MP</div>
-              <h2 class="card-name">Maheswari Pinneti</h2>
-              <div class="card-role">Frontend • Salesforce • AI/ML • BI</div>
-              <div class="card-location">📍 Bengaluru, Karnataka, India</div>
+            <!-- Source Folding Glass Pane (Front) -->
+            <div class="foldy-pane foldy-source" id="foldy-source-pane" style="transform-origin: left center; z-index: 3;">
+              <div class="card-face card-face-front" style="transform: none; position: relative; height: 100%;">
+                <div class="card-glare" id="card-glare"></div>
+
+                <div class="card-header-3d depth-1" style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="developer-id-tag">Full Stack // 2026</span>
+                  <div class="wp-react-duo">
+                    <span class="badge-icon badge-react" title="React.js">⚛</span>
+                    <span class="badge-icon badge-sf" title="Salesforce">SF</span>
+                    <span class="badge-icon badge-bi" title="Power BI">BI</span>
+                    <span class="badge-icon badge-wp" title="WordPress">W</span>
+                  </div>
+                </div>
+
+                <div class="avatar-center depth-3">
+                  <div class="avatar-sphere">MP</div>
+                  <h2 class="card-name">Maheswari Pinneti</h2>
+                  <div class="card-role">Frontend • Salesforce • AI/ML • BI</div>
+                  <div class="card-location">Bengaluru, Karnataka, India</div>
+                </div>
+
+                <div class="card-stats-grid depth-2">
+                  <div class="stat-item">
+                    <div class="val">14+</div>
+                    <div class="lbl">GitHub Repos</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="val">22+</div>
+                    <div class="lbl">Verified Certs</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="val">2</div>
+                    <div class="lbl">Papers (99.9%)</div>
+                  </div>
+                </div>
+
+                <div class="card-footer-3d depth-2">
+                  <button class="btn-flip" id="card-flip-btn" type="button">
+                    <span>Explore Capabilities & Stack</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </div>
+              <!-- Foldy Material Optical Overlay -->
+              <div class="foldy-optics-overlay" id="foldy-optics-overlay"></div>
             </div>
 
-            <div class="card-stats-grid depth-2">
-              <div class="stat-item">
-                <div class="val">14+</div>
-                <div class="lbl">GitHub Repos</div>
-              </div>
-              <div class="stat-item">
-                <div class="val">22+</div>
-                <div class="lbl">Verified Certs</div>
-              </div>
-              <div class="stat-item">
-                <div class="val">2</div>
-                <div class="lbl">Papers (99.9%)</div>
-              </div>
-            </div>
-
-            <div class="card-footer-3d depth-2">
-              <button class="btn-flip" id="card-flip-btn" type="button">
-                <span>Explore Full Capabilities & Stack</span>
-                <span>↳</span>
-              </button>
-            </div>
           </div>
-
-          <!-- Back Face -->
-          <div class="card-face card-face-back">
-            <div class="back-header depth-1" style="text-align:center;">
-              <h3 style="color:#a78bfa; font-size:1.2rem; font-weight:700;">Multi-Domain Superpowers</h3>
-              <p style="font-size:0.75rem; color:var(--text-muted);">From React to Salesforce, AI & BI Analytics</p>
-            </div>
-
-            <div class="wp-stack-list depth-2">
-              <div class="wp-stack-item">
-                <span class="wp-stack-item-icon">⚡</span>
-                <div class="wp-stack-item-text">
-                  <h4>Salesforce Architecture</h4>
-                  <p>Lightning Web Components (LWC), Apex, SOQL & Flows.</p>
-                </div>
-              </div>
-              <div class="wp-stack-item">
-                <span class="wp-stack-item-icon">🧠</span>
-                <div class="wp-stack-item-text">
-                  <h4>AI/ML & Computer Vision</h4>
-                  <p>LSTM Deep Learning, Chest X-ray CNN, and GenAI Chatbots.</p>
-                </div>
-              </div>
-              <div class="wp-stack-item">
-                <span class="wp-stack-item-icon">📊</span>
-                <div class="wp-stack-item-text">
-                  <h4>Power BI Executive Analytics</h4>
-                  <p>DAX modeling, Star Schema, Power Query ETL, and HR Dashboards.</p>
-                </div>
-              </div>
-              <div class="wp-stack-item">
-                <span class="wp-stack-item-icon">🌐</span>
-                <div class="wp-stack-item-text">
-                  <h4>React & WordPress Ecosystem</h4>
-                  <p>Gutenberg blocks, Headless REST API, and RBAC dashboards.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="card-footer-3d depth-2">
-              <button class="btn-flip" id="card-unflip-btn" type="button">
-                <span>↰ Back to Developer Overview</span>
-              </button>
-            </div>
-          </div>
-
         </div>
 
-        <div class="card-hint">
-          <span>💡</span>
-          <span>Move cursor to tilt in 3D • Click card or button to flip</span>
+        <div class="foldy-controls">
+          <div class="foldy-material-pills" id="foldy-material-pills" role="group" aria-label="Foldy glass material">
+            <button type="button" class="foldy-mat-btn active" data-appearance="frosted">Frosted</button>
+            <button type="button" class="foldy-mat-btn" data-appearance="clear">Clear</button>
+            <button type="button" class="foldy-mat-btn" data-appearance="grain">Grain</button>
+            <button type="button" class="foldy-mat-btn" data-appearance="gloss">Gloss</button>
+            <button type="button" class="foldy-mat-btn" data-appearance="ink">Ink</button>
+            <button type="button" class="foldy-mat-btn" data-appearance="midnight">Midnight</button>
+          </div>
+          <div class="card-hint">
+            <span>Swipe card or click to fold • Glass optics inspired by <a href="https://github.com/InsaneArts/foldy" target="_blank" rel="noreferrer" class="foldy-credit-link">Foldy</a></span>
+          </div>
         </div>
       </div>
     </section>
@@ -2668,7 +2716,7 @@
     updateSidebarView();
 
     // -------------------------------------------------------------
-    // 1. 3D Card Tilt & Gyro Engine
+    // 1. Foldy Hinged Glass Fold & Swipe Engine (InsaneArts/foldy MIT)
     // -------------------------------------------------------------
     const card = document.getElementById('interactive-card');
     const cardGlare = document.getElementById('card-glare');
@@ -2676,25 +2724,129 @@
     const unflipBtn = document.getElementById('card-unflip-btn');
     const triggerFlipBtn = document.getElementById('trigger-flip-btn');
     const headerFlipBtn = document.getElementById('header-flip-btn');
+    const foldyContainer = document.getElementById('foldy-container');
+    const sourcePane = document.getElementById('foldy-source-pane');
+    const destPane = document.getElementById('foldy-dest-pane');
+    const opticsOverlay = document.getElementById('foldy-optics-overlay');
+    const materialBtns = document.querySelectorAll('.foldy-mat-btn');
 
     let isFlipped = false;
+    let foldProgress = 0;
+    let foldAppearance = 'frosted';
+    let isFoldDragging = false;
+    let foldStartX = 0;
+    let foldStartProgress = 0;
+    let foldMoved = false;
+
+    function applyFoldyFrame(progress, animate) {
+      const clamped = Math.max(0, Math.min(1, progress));
+      foldProgress = clamped;
+      isFlipped = clamped >= 0.5;
+
+      const angleDeg = clamped * 90;
+      const lift = Math.sin((angleDeg * Math.PI) / 180);
+      const blurRadius = foldAppearance === 'clear' ? 0 : lift * 14;
+      const darkening = foldAppearance === 'clear' ? 0 : foldAppearance === 'midnight' ? lift * 0.42 : lift * 0.22;
+
+      const transitionVal = animate
+        ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.35s ease'
+        : 'none';
+
+      if (sourcePane) {
+        const srcOpacity = clamped < 0.5 ? 1 - clamped * 0.6 : Math.max(0, 1 - (clamped - 0.45) / 0.35);
+        sourcePane.style.transition = transitionVal;
+        sourcePane.style.transform = `rotateY(${-angleDeg}deg)`;
+        sourcePane.style.opacity = String(srcOpacity);
+        sourcePane.style.zIndex = clamped <= 0.65 ? '3' : '1';
+        sourcePane.style.pointerEvents = clamped <= 0.65 ? 'auto' : 'none';
+        sourcePane.style.filter = blurRadius > 0.2
+          ? `blur(${(blurRadius * 0.45).toFixed(2)}px) brightness(${(1 - darkening).toFixed(2)})`
+          : 'none';
+      }
+
+      if (destPane) {
+        destPane.style.transition = transitionVal;
+        destPane.style.transform = `rotateY(${90 - angleDeg}deg)`;
+        destPane.style.opacity = String(Math.min(1, clamped * 1.4));
+        destPane.style.zIndex = clamped > 0.65 ? '3' : '1';
+        destPane.style.pointerEvents = clamped > 0.65 ? 'auto' : 'none';
+      }
+
+      if (opticsOverlay) {
+        opticsOverlay.style.opacity = String(lift);
+        opticsOverlay.style.backdropFilter = blurRadius > 0.1 ? `blur(${blurRadius.toFixed(1)}px)` : 'none';
+        opticsOverlay.style.webkitBackdropFilter = opticsOverlay.style.backdropFilter;
+        if (foldAppearance === 'gloss') {
+          opticsOverlay.style.background = `linear-gradient(90deg, transparent ${Math.max(0, lift * 70 - 20)}%, rgba(255,255,255,${(0.28 * lift).toFixed(2)}) ${lift * 75}%, transparent ${Math.min(100, lift * 70 + 25)}%)`;
+        } else if (foldAppearance === 'ink') {
+          opticsOverlay.style.background = `linear-gradient(90deg, rgba(0,0,0,${(0.62 * lift).toFixed(2)}) 0%, rgba(0,0,0,0.12) 28%, transparent 65%)`;
+        } else if (foldAppearance === 'midnight') {
+          opticsOverlay.style.background = `rgba(12, 16, 36, ${(0.45 * lift).toFixed(2)})`;
+        } else if (foldAppearance === 'grain') {
+          opticsOverlay.style.background = `rgba(24, 24, 28, ${(0.24 * lift).toFixed(2)})`;
+        } else {
+          opticsOverlay.style.background = 'transparent';
+        }
+      }
+    }
 
     function toggleFlip() {
-      isFlipped = !isFlipped;
-      card.classList.toggle('flipped', isFlipped);
+      const target = foldProgress < 0.5 ? 1 : 0;
+      if (card) card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      applyFoldyFrame(target, true);
     }
+
+    materialBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        foldAppearance = btn.dataset.appearance || 'frosted';
+        materialBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFoldyFrame(foldProgress, true);
+      });
+    });
 
     if (flipBtn) flipBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFlip(); });
     if (unflipBtn) unflipBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFlip(); });
     if (triggerFlipBtn) triggerFlipBtn.addEventListener('click', toggleFlip);
     if (headerFlipBtn) headerFlipBtn.addEventListener('click', toggleFlip);
-    if (card) {
-      card.addEventListener('click', (e) => {
-        if (!e.target.closest('button')) toggleFlip();
+
+    if (foldyContainer && card) {
+      foldyContainer.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        isFoldDragging = true;
+        foldStartX = e.clientX;
+        foldStartProgress = foldProgress;
+        foldMoved = false;
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        foldyContainer.setPointerCapture(e.pointerId);
       });
 
+      foldyContainer.addEventListener('pointermove', (e) => {
+        if (!isFoldDragging) return;
+        const w = foldyContainer.offsetWidth || 380;
+        const dx = e.clientX - foldStartX;
+        if (Math.abs(dx) > 4) foldMoved = true;
+        const next = Math.max(0, Math.min(1, foldStartProgress + (-dx / (w * 0.75))));
+        applyFoldyFrame(next, false);
+      });
+
+      const endFoldDrag = (e) => {
+        if (!isFoldDragging) return;
+        isFoldDragging = false;
+        try { foldyContainer.releasePointerCapture(e.pointerId); } catch {}
+        if (foldMoved) {
+          applyFoldyFrame(foldProgress >= 0.45 ? 1 : 0, true);
+        } else if (!e.target.closest('button, a')) {
+          toggleFlip();
+        }
+      };
+
+      foldyContainer.addEventListener('pointerup', endFoldDrag);
+      foldyContainer.addEventListener('pointercancel', endFoldDrag);
+
       window.addEventListener('mousemove', (e) => {
-        if (isFlipped) return;
+        if (isFoldDragging || foldProgress > 0.02) return;
         const rect = card.getBoundingClientRect();
         const cardX = rect.left + rect.width / 2;
         const cardY = rect.top + rect.height / 2;
@@ -2702,7 +2854,7 @@
         const diffY = e.clientY - cardY;
 
         if (Math.hypot(diffX, diffY) < 450) {
-          const maxTilt = 18;
+          const maxTilt = 14;
           const rotX = (-diffY / (rect.height / 2)) * maxTilt;
           const rotY = (diffX / (rect.width / 2)) * maxTilt;
           card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
@@ -2711,7 +2863,7 @@
             const gx = ((e.clientX - rect.left) / rect.width) * 100;
             const gy = ((e.clientY - rect.top) / rect.height) * 100;
             cardGlare.style.opacity = '1';
-            cardGlare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255, 255, 255, 0.22), transparent 60%)`;
+            cardGlare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255, 255, 255, 0.16), transparent 60%)`;
           }
         } else {
           card.style.transform = 'rotateX(0deg) rotateY(0deg)';
