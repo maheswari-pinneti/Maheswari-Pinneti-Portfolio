@@ -352,35 +352,8 @@ export const App: React.FC = () => {
           </div>
         </header>
 
-        {/* Dedicated Profile Breadcrumb Bar with Dynamic Time-of-Day Greeting */}
-        <nav className="profile-breadcrumb-bar" aria-label="Section Breadcrumb Navigation">
-          <div className="breadcrumb-main">
-            <ol className="breadcrumb-trail">
-              <li className="breadcrumb-item">
-                <a href="#about" className="breadcrumb-link">Dashboard</a>
-              </li>
-              <li className="breadcrumb-sep" aria-hidden="true">/</li>
-              <li className="breadcrumb-item">
-                <a href="#profile-dossier" className="breadcrumb-link">Engineering Profile</a>
-              </li>
-              <li className="breadcrumb-sep" aria-hidden="true">/</li>
-              <li className="breadcrumb-item active" aria-current="page">
-                <span>Maheswari Pinneti</span>
-                <span className="bc-badge">React • Salesforce • AI/ML • Power BI</span>
-              </li>
-            </ol>
-            <div className="breadcrumb-meta">
-              <span className="bc-meta-item"><span className="bc-meta-dot"></span>Bengaluru, India</span>
-              <span className="bc-meta-sep">•</span>
-              <span className="bc-meta-item">B.Tech CSE (7.29 CGPA)</span>
-              <span className="bc-meta-sep">•</span>
-              <span className="bc-meta-item">2 Papers (99.9% Acc.)</span>
-              <span className="bc-meta-sep">•</span>
-              <span className="bc-meta-item">22+ Certs</span>
-            </div>
-          </div>
-
-          {/* Dynamic Time-of-Day Greeting Badge */}
+        {/* Dynamic Time-of-Day Greeting Banner */}
+        <div style={{ margin: '0 0 24px 0', display: 'flex', alignItems: 'center' }}>
           <div className="dynamic-greeting-badge">
             <span className="greeting-emoji">{greeting.emoji}</span>
             <div className="greeting-content">
@@ -391,7 +364,7 @@ export const App: React.FC = () => {
               <div className="greeting-subtitle">{greeting.subtitle}</div>
             </div>
           </div>
-        </nav>
+        </div>
 
         {/* Hero with 3D Profile Card */}
         <section className="hero-section" id="about">
