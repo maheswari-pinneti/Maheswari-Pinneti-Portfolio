@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maheswari Pinneti | Frontend, WordPress, Salesforce, AI/ML & Power BI Portfolio</title>
   <meta name="description" content="Portfolio of Maheswari Pinneti - Frontend & WordPress Developer, Salesforce Specialist, AI/ML Engineer, and Power BI Analyst." />
+  <link rel="canonical" href="https://maheswari-pinneti.github.io/Maheswari-Pinneti-Portfolio/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafafa' font-family='system-ui,sans-serif' font-weight='700' font-size='14'%3EMP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Maheswari Pinneti — Frontend, Salesforce, AI & Power BI Portfolio" />
+  <meta property="og:description" content="Software developer in Bengaluru building React, TypeScript, Salesforce LWC, Deep Learning, and Power BI solutions." />
+  <meta property="og:url" content="https://maheswari-pinneti.github.io/Maheswari-Pinneti-Portfolio/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Maheswari Pinneti — Developer Portfolio" />
+  <meta name="twitter:description" content="Frontend & WordPress Developer, Salesforce Specialist, AI/ML & Power BI Analyst." />
   
-  <!-- Modern Typography Fonts: Space Grotesk (Editorial Headers), Plus Jakarta Sans & Inter (UI/Body), JetBrains Mono (Code/Metadata) -->
+  <!-- Optimized Typography: Plus Jakarta Sans (Display/UI) & JetBrains Mono (Code/Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -1492,9 +1503,137 @@
         scroll-behavior: auto !important;
       }
     }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 100000;
+      padding: 10px 16px;
+      background: #fafafa;
+      color: #09090b;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Project Case Study Modal */
+    .case-study-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .case-study-backdrop.open {
+      display: flex;
+    }
+    .case-study-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .case-study-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fafafa;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .case-study-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .cs-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      margin-top: 18px;
+    }
+
+    /* Validated Contact Form */
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+      max-width: 640px;
+    }
+    .contact-form .full-width {
+      grid-column: 1 / -1;
+    }
+    .contact-input {
+      width: 100%;
+      padding: 11px 14px;
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #fafafa;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    .contact-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .contact-feedback {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+    .contact-feedback.error { color: #f87171; }
+    .contact-feedback.success { color: #34d399; }
+    @media (max-width: 640px) {
+      .contact-form { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      #skeleton-loader-screen, .sidebar, .dashboard-header, .mobile-sidebar-toggle, .sidebar-backdrop, .foldy-controls, .skip-link, .contact-form, .hero-actions, .skills-tabs {
+        display: none !important;
+      }
+      .app-container {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      section { padding: 20px 0 !important; }
+    }
   </style>
 </head>
 <body class="sidebar-expanded">
+  <a href="#about" class="skip-link">Skip to main content</a>
 
   <!-- Full-Page 3-Second Precision Skeleton Preloader -->
   <div id="skeleton-loader-screen" class="skeleton-screen" aria-label="Loading portfolio dossier...">
@@ -1730,6 +1869,10 @@
         </div>
         <button id="header-flip-btn" class="header-action-btn" title="Flip Profile Card">
           <span class="header-btn-text">Flip Card</span>
+        </button>
+        <button id="header-resume-btn" class="header-action-btn" onclick="window.print()" title="Print or Save Resume as PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span class="header-btn-text">Resume</span>
         </button>
         <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="header-action-btn" title="GitHub Profile">
           <span class="header-btn-text">GitHub</span>
@@ -2668,16 +2811,56 @@
         </div>
         <div class="contact-links">
           <a href="mailto:pinnetimaheswari17@gmail.com" class="btn-primary">Email Me</a>
-          <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" class="btn-secondary">LinkedIn ↗</a>
-          <a href="https://github.com/maheswari-pinneti" target="_blank" class="btn-secondary">GitHub ↗</a>
+          <button type="button" class="btn-secondary" onclick="window.print()">Save Resume (PDF)</button>
+          <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn ↗</a>
+          <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-secondary">GitHub ↗</a>
         </div>
       </div>
 
-      <p style="color: var(--text-dim); font-size: 0.82rem; font-family: var(--font-mono);">
+      <form id="contact-form" class="contact-form" novalidate aria-label="Direct Inquiry Form">
+        <div>
+          <label for="contact-name" style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px;">Your Name</label>
+          <input id="contact-name" name="name" type="text" class="contact-input" placeholder="Alex Rivera" required />
+        </div>
+        <div>
+          <label for="contact-email" style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px;">Your Email</label>
+          <input id="contact-email" name="email" type="email" class="contact-input" placeholder="alex@company.com" required />
+        </div>
+        <div class="full-width">
+          <label for="contact-message" style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px;">Message</label>
+          <textarea id="contact-message" name="message" rows="3" class="contact-input" placeholder="Role details, project scope, or a quick hello..." required></textarea>
+        </div>
+        <div class="full-width" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <button type="submit" class="btn-primary" style="padding:10px 20px;">Send via Email Client</button>
+          <span id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <p style="color: var(--text-dim); font-size: 0.82rem; font-family: var(--font-mono); margin-top: 32px;">
         © 2026 Maheswari Pinneti · Bengaluru, India
       </p>
     </footer>
 
+  </div>
+
+  <!-- Project Case Study Modal -->
+  <div id="case-study-modal" class="case-study-backdrop" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title">
+    <div class="case-study-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
+        <div>
+          <span id="cs-modal-category" style="font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; color:var(--accent-cyan); letter-spacing:0.08em;"></span>
+          <h3 id="cs-modal-title" style="font-size:1.35rem; font-weight:700; color:#fafafa; margin-top:4px;"></h3>
+        </div>
+        <button type="button" id="cs-modal-close" class="case-study-close" aria-label="Close case study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="cs-section-label">Overview & Problem</div>
+      <p id="cs-modal-desc" style="color:var(--text-muted); font-size:0.94rem; line-height:1.65;"></p>
+      <div class="cs-section-label">Architecture & Stack</div>
+      <div id="cs-modal-tags" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;"></div>
+      <div id="cs-modal-actions" style="display:flex; gap:10px; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.08); padding-top:18px;"></div>
+    </div>
   </div>
 
   <!-- Interactive 3D Card Script, Skills & Projects Engine -->
@@ -3259,13 +3442,79 @@
           </div>
           <div style="margin-top: 18px;">
             <div class="project-tags">${tagsHtml}</div>
-            <a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="btn-github">
-              <span>View on GitHub</span> <span>↗</span>
-            </a>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <button type="button" class="btn-github case-study-trigger" style="cursor: pointer;">
+                <span>Case Study</span>
+              </button>
+              <a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="btn-github">
+                <span>GitHub</span> <span>↗</span>
+              </a>
+            </div>
             ${paperHtml}
           </div>
         `;
+        const csBtn = card.querySelector('.case-study-trigger');
+        if (csBtn) csBtn.addEventListener('click', () => openCaseStudy(p));
         projectsGrid.appendChild(card);
+      });
+    }
+
+    const csModal = document.getElementById('case-study-modal');
+    const csClose = document.getElementById('cs-modal-close');
+    function openCaseStudy(project) {
+      if (!csModal) return;
+      document.getElementById('cs-modal-category').textContent = project.category.toUpperCase();
+      document.getElementById('cs-modal-title').textContent = project.title;
+      document.getElementById('cs-modal-desc').textContent = project.description;
+      document.getElementById('cs-modal-tags').innerHTML = project.tags.map(t => `<span class="pill-tag">${t}</span>`).join('');
+      const paperBtn = project.paperUrl
+        ? `<a href="${project.paperUrl}" target="_blank" rel="noreferrer" class="btn-secondary">Read IARJSET Paper ↗</a>`
+        : '';
+      document.getElementById('cs-modal-actions').innerHTML = `
+        <a href="${project.githubUrl}" target="_blank" rel="noreferrer" class="btn-primary">Open Repository on GitHub ↗</a>
+        ${paperBtn}
+      `;
+      csModal.classList.add('open');
+      if (csClose) csClose.focus();
+    }
+    function closeCaseStudy() {
+      if (csModal) csModal.classList.remove('open');
+    }
+    if (csClose) csClose.addEventListener('click', closeCaseStudy);
+    if (csModal) csModal.addEventListener('click', (e) => { if (e.target === csModal) closeCaseStudy(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCaseStudy(); });
+
+    const contactForm = document.getElementById('contact-form');
+    const contactFeedback = document.getElementById('contact-feedback');
+    if (contactForm && contactFeedback) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const msg = document.getElementById('contact-message').value.trim();
+
+        if (!name || name.length < 2) {
+          contactFeedback.className = 'contact-feedback error';
+          contactFeedback.textContent = 'Please enter your name (at least 2 characters).';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          contactFeedback.className = 'contact-feedback error';
+          contactFeedback.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        if (!msg || msg.length < 10) {
+          contactFeedback.className = 'contact-feedback error';
+          contactFeedback.textContent = 'Please enter a message (at least 10 characters).';
+          return;
+        }
+
+        contactFeedback.className = 'contact-feedback success';
+        contactFeedback.textContent = 'Opening your email client with your message...';
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+        window.location.href = `mailto:pinnetimaheswari17@gmail.com?subject=${subject}&body=${body}`;
+        contactForm.reset();
       });
     }
 

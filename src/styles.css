@@ -50,6 +50,27 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media print {
+  #skeleton-loader-screen, .sidebar, .dashboard-header, .mobile-sidebar-toggle, .sidebar-backdrop, .foldy-controls {
+    display: none !important;
+  }
+  .app-container {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
   top: 0;
   left: 0;
   width: 100%;
