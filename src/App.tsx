@@ -2,8 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { ProfileCard3D } from './components/ProfileCard3D';
 import { SkillsFilter } from './components/SkillsFilter';
+import { LucideIcon } from './components/LucideIcon';
+import { DeveloperDashboard } from './components/DeveloperDashboard';
+import { CommandPalette } from './components/CommandPalette';
+import { ProjectExplorer } from './components/ProjectExplorerModal';
+import { EngineeringActivity } from './components/EngineeringActivity';
 import { fetchProfileData, defaultProfileData } from './services/wpApi';
-import { WordPressProfilePayload } from './types/portfolio';
+import { ProjectItem, WordPressProfilePayload } from './types/portfolio';
 
 export const App: React.FC = () => {
   const [profile, setProfile] = useState<WordPressProfilePayload>(defaultProfileData);
@@ -13,7 +18,11 @@ export const App: React.FC = () => {
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
   const [isCardFlipped, setIsCardFlipped] = useState<boolean>(false);
   const [copiedToast, setCopiedToast] = useState<boolean>(false);
-  const [projectFilter, setProjectFilter] = useState<string>('all');
+  const [isPaletteOpen, setIsPaletteOpen] = useState<boolean>(false);
+  const [isTerminalOpen, setIsTerminalOpen] = useState<boolean>(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('about');
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loadingPct, setLoadingPct] = useState<number>(0);
 
@@ -41,12 +50,85 @@ export const App: React.FC = () => {
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  const copyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const copyEmail = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
     navigator.clipboard.writeText('pinnetimaheswari17@gmail.com');
     setCopiedToast(true);
     setTimeout(() => setCopiedToast(false), 2500);
   };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('project');
+    if (projectId) {
+      const found = profile.projects.find((p) => p.id === projectId);
+      if (found) setSelectedProject(found);
+    }
+  }, [profile.projects]);
+
+  const handleSelectProject = (project: ProjectItem | null) => {
+    setSelectedProject(project);
+    const url = new URL(window.location.href);
+    if (project) {
+      url.searchParams.set('project', project.id);
+    } else {
+      url.searchParams.delete('project');
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const sectionIds = [
+      'about',
+      'profile-dossier',
+      'pillars',
+      'skills',
+      'projects',
+      'engineering',
+      'activity',
+      'experience',
+      'education',
+      'volunteering',
+      'publications',
+      'certifications',
+      'contact'
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
+  }, [isLoading]);
 
   const getGreetingInfo = () => {
     const hour = new Date().getHours();
@@ -223,79 +305,41 @@ export const App: React.FC = () => {
         </div>
 
         <ul className="sidebar-nav">
-          <li>
-            <a href="#about" className="sidebar-link active" data-tooltip="About & 3D Card" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">👤</span>
-              <span className="sidebar-link-label">About Profile</span>
-            </a>
-          </li>
-          <li>
-            <a href="#profile-dossier" className="sidebar-link" data-tooltip="Profile Dossier" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📋</span>
-              <span className="sidebar-link-label">Profile Dossier</span>
-            </a>
-          </li>
-          <li>
-            <a href="#pillars" className="sidebar-link" data-tooltip="Core Capabilities" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">🌐</span>
-              <span className="sidebar-link-label">Capabilities</span>
-            </a>
-          </li>
-          <li>
-            <a href="#skills" className="sidebar-link" data-tooltip="Tech Stack & Skills" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">⚡</span>
-              <span className="sidebar-link-label">Tech Stack</span>
-            </a>
-          </li>
-          <li>
-            <a href="#projects" className="sidebar-link" data-tooltip="GitHub Projects" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">💻</span>
-              <span className="sidebar-link-label">GitHub Projects</span>
-            </a>
-          </li>
-          <li>
-            <a href="#experience" className="sidebar-link" data-tooltip="Career Journey" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">💼</span>
-              <span className="sidebar-link-label">Experience</span>
-            </a>
-          </li>
-          <li>
-            <a href="#education" className="sidebar-link" data-tooltip="Education & Degrees" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">🎓</span>
-              <span className="sidebar-link-label">Education</span>
-            </a>
-          </li>
-          <li>
-            <a href="#volunteering" className="sidebar-link" data-tooltip="Volunteering & Impact" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">🤝</span>
-              <span className="sidebar-link-label">Volunteering</span>
-            </a>
-          </li>
-          <li>
-            <a href="#publications" className="sidebar-link" data-tooltip="Research Papers" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📚</span>
-              <span className="sidebar-link-label">Publications</span>
-            </a>
-          </li>
-          <li>
-            <a href="#certifications" className="sidebar-link" data-tooltip="Verified Certifications" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📜</span>
-              <span className="sidebar-link-label">Certifications</span>
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className="sidebar-link" data-tooltip="Contact & Connect" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📬</span>
-              <span className="sidebar-link-label">Contact</span>
-            </a>
-          </li>
+          {[
+            { id: 'about', label: 'About', icon: 'user' as const },
+            { id: 'profile-dossier', label: 'Overview', icon: 'layout-grid' as const },
+            { id: 'pillars', label: 'Focus Areas', icon: 'layers' as const },
+            { id: 'skills', label: 'Skills & Tools', icon: 'code-2' as const },
+            { id: 'projects', label: 'Projects', icon: 'folder-git-2' as const },
+            { id: 'engineering', label: 'Engineering', icon: 'cpu' as const },
+            { id: 'activity', label: 'Activity', icon: 'activity' as const },
+            { id: 'experience', label: 'Experience', icon: 'briefcase' as const },
+            { id: 'education', label: 'Education', icon: 'graduation-cap' as const },
+            { id: 'volunteering', label: 'Volunteering', icon: 'users' as const },
+            { id: 'publications', label: 'Publications', icon: 'book-open' as const },
+            { id: 'certifications', label: 'Certifications', icon: 'award' as const },
+            { id: 'contact', label: 'Contact', icon: 'mail' as const }
+          ].map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className={`sidebar-link ${activeSection === item.id ? 'active' : ''}`}
+                data-tooltip={item.label}
+                aria-current={activeSection === item.id ? 'location' : undefined}
+                onClick={() => setIsMobileOpen(false)}
+              >
+                <span className="sidebar-link-icon"><LucideIcon name={item.icon} /></span>
+                <span className="sidebar-link-label">{item.label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="sidebar-footer">
           <div className="sidebar-social-row">
-            <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="GitHub">🐙</a>
-            <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="LinkedIn">💼</a>
-            <a href="mailto:pinnetimaheswari17@gmail.com" className="sidebar-social-link" title="Email">✉️</a>
+            <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="GitHub"><LucideIcon name="github" size={15} /></a>
+            <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="LinkedIn"><LucideIcon name="linkedin" size={15} /></a>
+            <a href="mailto:pinnetimaheswari17@gmail.com" className="sidebar-social-link" title="Email"><LucideIcon name="mail" size={15} /></a>
           </div>
         </div>
       </aside>
@@ -310,18 +354,12 @@ export const App: React.FC = () => {
             </a>
 
             <nav className="dashboard-breadcrumb" aria-label="Breadcrumb Trail">
-              <a href="#about" className="crumb-link" title="Dashboard Overview">
-                <span>🏠</span>
-                <span>Dashboard</span>
-              </a>
-              <span className="crumb-sep" aria-hidden="true">/</span>
-              <a href="#profile-dossier" className="crumb-link" title="Engineering Profile Dossier">
-                <span>Profile</span>
+              <a href="#about" className="crumb-link" title="Portfolio Home">
+                <span>Portfolio</span>
               </a>
               <span className="crumb-sep" aria-hidden="true">/</span>
               <span className="crumb-current">
                 <span>Maheswari Pinneti</span>
-                <span className="crumb-vtag">Full Stack & AI</span>
               </span>
             </nav>
           </div>
@@ -330,57 +368,40 @@ export const App: React.FC = () => {
           <div className="dashboard-header-right">
             <div className="status-badge" style={{ padding: '5px 12px', fontSize: '0.76rem' }}>
               <span className="status-dot"></span>
-              <span>Open to Roles</span>
+              <span>Open to roles</span>
             </div>
+            <button
+              type="button"
+              className="header-action-btn"
+              title="Open Command Palette (Ctrl+K)"
+              onClick={() => setIsPaletteOpen(true)}
+            >
+              <LucideIcon name="search" size={14} />
+              <span className="header-btn-text">Search</span>
+              <kbd className="cmd-kbd">⌘K</kbd>
+            </button>
             <button
               id="header-flip-btn"
               className="header-action-btn"
-              title="Flip 3D Profile Card"
+              title="Flip Profile Card"
               onClick={() => setIsCardFlipped(!isCardFlipped)}
             >
-              <span>🔄</span>
-              <span className="header-btn-text">Flip 3D Card</span>
+              <LucideIcon name="rotate-cw" size={14} />
+              <span className="header-btn-text">Flip Card</span>
             </button>
             <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="header-action-btn" title="GitHub Profile">
-              <span>🐙</span>
+              <LucideIcon name="github" size={14} />
               <span className="header-btn-text">GitHub</span>
             </a>
             <a href="#contact" className="header-action-btn btn-header-cta">
-              <span>✉️</span>
-              <span>Get In Touch</span>
+              <LucideIcon name="mail" size={14} />
+              <span>Contact</span>
             </a>
           </div>
         </header>
 
-        {/* Dedicated Profile Breadcrumb Bar with Dynamic Time-of-Day Greeting */}
-        <nav className="profile-breadcrumb-bar" aria-label="Section Breadcrumb Navigation">
-          <div className="breadcrumb-main">
-            <ol className="breadcrumb-trail">
-              <li className="breadcrumb-item">
-                <a href="#about" className="breadcrumb-link">Dashboard</a>
-              </li>
-              <li className="breadcrumb-sep" aria-hidden="true">/</li>
-              <li className="breadcrumb-item">
-                <a href="#profile-dossier" className="breadcrumb-link">Engineering Profile</a>
-              </li>
-              <li className="breadcrumb-sep" aria-hidden="true">/</li>
-              <li className="breadcrumb-item active" aria-current="page">
-                <span>Maheswari Pinneti</span>
-                <span className="bc-badge">React • Salesforce • AI/ML • Power BI</span>
-              </li>
-            </ol>
-            <div className="breadcrumb-meta">
-              <span className="bc-meta-item"><span className="bc-meta-dot"></span>Bengaluru, India</span>
-              <span className="bc-meta-sep">•</span>
-              <span className="bc-meta-item">B.Tech CSE (7.29 CGPA)</span>
-              <span className="bc-meta-sep">•</span>
-              <span className="bc-meta-item">2 Papers (99.9% Acc.)</span>
-              <span className="bc-meta-sep">•</span>
-              <span className="bc-meta-item">22+ Certs</span>
-            </div>
-          </div>
-
-          {/* Dynamic Time-of-Day Greeting Badge */}
+        {/* Dynamic Time-of-Day Greeting Banner */}
+        <div style={{ margin: '0 0 24px 0', display: 'flex', alignItems: 'center' }}>
           <div className="dynamic-greeting-badge">
             <span className="greeting-emoji">{greeting.emoji}</span>
             <div className="greeting-content">
@@ -391,7 +412,7 @@ export const App: React.FC = () => {
               <div className="greeting-subtitle">{greeting.subtitle}</div>
             </div>
           </div>
-        </nav>
+        </div>
 
         {/* Hero with 3D Profile Card */}
         <section className="hero-section" id="about">
@@ -432,192 +453,14 @@ export const App: React.FC = () => {
           <ProfileCard3D profile={profile} isFlipped={isCardFlipped} onFlipChange={setIsCardFlipped} />
         </section>
 
-        {/* Dedicated Profile Bio & Dossier Section */}
-        <section id="profile-dossier" style={{ padding: '40px 0 60px 0' }}>
-          <div className="section-header">
-            <div className="section-eyebrow">Professional Profile</div>
-            <h2 className="section-title">Engineering Dossier & Background</h2>
-            <p style={{ color: 'var(--text-muted)', marginTop: '8px' }}>
-              Multi-stack developer merging frontend precision with AI/ML predictive models and enterprise Power BI intelligence.
-            </p>
-          </div>
-
-          {/* Bento SimpleKPI Dashboard Grid */}
-          <div className="bento-kpi-grid">
-            
-            {/* Bento Card 1: Flagship Repositories (Span 6) */}
-            <div className="bento-card bento-col-6" style={{ borderTop: '3px solid var(--accent-cyan)' }}>
-              <div>
-                <div className="kpi-header">
-                  <span className="kpi-label">
-                    <span>🐙</span>
-                    <span>Open Source Codebase</span>
-                  </span>
-                  <span className="kpi-delta-badge delta-cyan">
-                    <span>↑ 100% Verified</span>
-                  </span>
-                </div>
-                <div className="kpi-body">
-                  <div className="kpi-value" style={{ color: 'var(--accent-cyan)' }}>14+</div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-dim)', textAlign: 'right' }}>
-                    Public GitHub Repositories
-                  </div>
-                </div>
-              </div>
-              <div className="kpi-footer">
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '10px' }}>
-                  <span className="pill-tag" style={{ fontSize: '0.72rem', padding: '3px 8px' }}>📊 Power BI (2)</span>
-                  <span className="pill-tag" style={{ fontSize: '0.72rem', padding: '3px 8px' }}>🧠 AI/ML & CV (4)</span>
-                  <span className="pill-tag" style={{ fontSize: '0.72rem', padding: '3px 8px' }}>⚡ Salesforce CRM (1)</span>
-                  <span className="pill-tag" style={{ fontSize: '0.72rem', padding: '3px 8px' }}>⚛️ React.js (5)</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Bento Card 2: AI Forensics Research (Span 6) */}
-            <div className="bento-card bento-col-6" style={{ borderTop: '3px solid var(--accent-emerald)' }}>
-              <div>
-                <div className="kpi-header">
-                  <span className="kpi-label">
-                    <span>🧠</span>
-                    <span>AI Neural Forensics</span>
-                  </span>
-                  <span className="kpi-delta-badge delta-green">
-                    <span>★ IARJSET Published</span>
-                  </span>
-                </div>
-                <div className="kpi-body">
-                  <div className="kpi-value" style={{ color: '#34d399' }}>99.9%</div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-dim)', textAlign: 'right' }}>
-                    Deepfake LSTM Accuracy
-                  </div>
-                </div>
-              </div>
-              <div className="kpi-footer">
-                <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.5 }}>
-                  Published peer-reviewed research in IARJSET capturing temporal video sequence artifacts to detect facial forgery.
-                </p>
-              </div>
-            </div>
-
-            {/* Bento Card 3: Enterprise Certifications (Span 4) */}
-            <div className="bento-card bento-col-4" style={{ borderTop: '3px solid var(--accent-violet)' }}>
-              <div>
-                <div className="kpi-header">
-                  <span className="kpi-label">
-                    <span>📜</span>
-                    <span>Industry Certs</span>
-                  </span>
-                  <span className="kpi-delta-badge delta-purple">
-                    <span>22+ Verified</span>
-                  </span>
-                </div>
-                <div className="kpi-body">
-                  <div className="kpi-value" style={{ color: 'var(--accent-violet)' }}>22+</div>
-                </div>
-              </div>
-              <div className="kpi-footer">
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                  Salesforce Agentforce • Copado AI • Oracle OCI • Databricks GenAI
-                </span>
-              </div>
-            </div>
-
-            {/* Bento Card 4: Academic Foundation (Span 4) */}
-            <div className="bento-card bento-col-4" style={{ borderTop: '3px solid #f59e0b' }}>
-              <div>
-                <div className="kpi-header">
-                  <span className="kpi-label">
-                    <span>🎓</span>
-                    <span>B.Tech CSE</span>
-                  </span>
-                  <span className="kpi-delta-badge delta-amber">
-                    <span>First Class</span>
-                  </span>
-                </div>
-                <div className="kpi-body">
-                  <div className="kpi-value" style={{ color: '#f59e0b' }}>7.29</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', textAlign: 'right' }}>
-                    CGPA (ANU, 2024)
-                  </div>
-                </div>
-              </div>
-              <div className="kpi-footer">
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                  Acharya Nagarjuna University • 2 Yrs NSS Leadership
-                </span>
-              </div>
-            </div>
-
-            {/* Bento Card 5: Automation Impact (Span 4) */}
-            <div className="bento-card bento-col-4" style={{ borderTop: '3px solid #60a5fa' }}>
-              <div>
-                <div className="kpi-header">
-                  <span className="kpi-label">
-                    <span>⚡</span>
-                    <span>Automation Gains</span>
-                  </span>
-                  <span className="kpi-delta-badge delta-cyan">
-                    <span>+25% Speed</span>
-                  </span>
-                </div>
-                <div className="kpi-body">
-                  <div className="kpi-value" style={{ color: '#60a5fa' }}>25%</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', textAlign: 'right' }}>
-                    Process Efficiency
-                  </div>
-                </div>
-              </div>
-              <div className="kpi-footer">
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-                  Automated CRM workflows & Power BI scheduled executive tracking
-                </span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Narrative Bio Card */}
-          <div style={{ background: 'var(--bg-card)', border: '1px solid var(--bg-card-border)', borderRadius: '20px', padding: '32px', marginBottom: '24px' }}>
-            <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: '280px' }}>
-                <h3 style={{ fontSize: '1.35rem', color: '#fff', fontWeight: 700, marginBottom: '12px' }}>
-                  Maheswari Pinneti — Engineering Across Disciplines
-                </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '14px' }}>
-                  I am a multi-domain developer based in Bengaluru, Karnataka, India, specializing in building modern web applications with <strong>React.js and TypeScript</strong>, designing custom <strong>Salesforce Lightning Web Components (LWC) and Apex</strong> architectures, training predictive <strong>Deep Learning & AI models (LSTM, CNN)</strong>, and constructing executive <strong>Power BI analytics dashboards</strong> with advanced DAX modeling.
-                </p>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '14px' }}>
-                  During my intentional career transition (Apr 2024 – Apr 2025), I dedicated over 12 months to rigorous technical upskilling, building production-grade projects, mastering state management, and integrating Hugging Face AI models into scalable web interfaces. I believe nonlinear journeys bring resilience, fresh perspectives, and deep purpose to problem-solving.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px' }}>
-                  <span className="pill-tag">📍 Bengaluru, India</span>
-                  <span className="pill-tag copyable-pill" onClick={copyEmail} title="Click to copy email address">✉️ pinnetimaheswari17@gmail.com 📋</span>
-                  <span className="pill-tag">📱 +91 9704979858</span>
-                  <span className="pill-tag">💼 9+ Months BI & Salesforce</span>
-                  <span className="pill-tag">🤝 2 Yrs NSS Leadership</span>
-                </div>
-              </div>
-              <div style={{ background: 'rgba(0, 0, 0, 0.3)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '22px', width: '100%', maxWidth: '320px' }}>
-                <h4 style={{ fontSize: '0.95rem', color: 'var(--accent-cyan)', fontWeight: 700, marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Quick Profile Factsheet</h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                  <li><strong>Degree:</strong> B.Tech in CSE (ANU, 2024)</li>
-                  <li><strong>Current Role:</strong> Frontend & Web Dev at Stackly</li>
-                  <li><strong>Key Cert:</strong> Salesforce Certified Agentforce</li>
-                  <li><strong>Key Cert:</strong> Copado AI Certified</li>
-                  <li><strong>Publications:</strong> 2 in IARJSET (99.9% Deepfake LSTM)</li>
-                  <li><strong>Volunteering:</strong> NSS Volunteer (2022 – 2023)</li>
-                  <li><strong>GitHub:</strong> github.com/maheswari-pinneti</li>
-                </ul>
-                <div style={{ marginTop: '16px' }}>
-                  <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-primary" style={{ width: '100%', justifyContent: 'center', fontSize: '0.85rem', padding: '8px 14px' }}>
-                    <span>Visit GitHub Profile</span> <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Developer Workspace Dashboard */}
+        <DeveloperDashboard
+          profile={profile}
+          onCopyEmail={copyEmail}
+          isTerminalOpen={isTerminalOpen}
+          onToggleTerminal={() => setIsTerminalOpen((prev) => !prev)}
+          onOpenPalette={() => setIsPaletteOpen(true)}
+        />
 
         {/* Core Capabilities */}
         <section id="pillars">
@@ -628,37 +471,37 @@ export const App: React.FC = () => {
 
           <div className="pillars-grid">
             <div className="pillar-card">
-              <div className="pillar-icon">⚛️</div>
+              <div className="pillar-icon"><LucideIcon name="code-2" size={18} /></div>
               <h3>Frontend & React Architecture</h3>
               <p>Scalable web applications with React.js, TypeScript, Material UI, Redux Toolkit, and React Query client caching.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">⚡</div>
+              <div className="pillar-icon"><LucideIcon name="zap" size={18} /></div>
               <h3>Salesforce & CRM Engineering</h3>
               <p>Custom Lightning Web Components (LWC), Apex triggers, SOQL queries, and automated CRM business workflows.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">🧠</div>
+              <div className="pillar-icon"><LucideIcon name="cpu" size={18} /></div>
               <h3>AI / Machine Learning & Vision</h3>
               <p>Deep learning models (LSTM, CNN) for facial forgery detection, medical X-ray classification, and GenAI chatbot systems.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">📊</div>
+              <div className="pillar-icon"><LucideIcon name="layout-grid" size={18} /></div>
               <h3>Power BI & Business Analytics</h3>
               <p>Executive HR & Workforce intelligence dashboards with DAX measures, Star Schema modeling, and Power Query ETL.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">🌐</div>
+              <div className="pillar-icon"><LucideIcon name="layers" size={18} /></div>
               <h3>WordPress & Headless CMS</h3>
               <p>Bespoke themes, custom React Gutenberg blocks, and decoupled REST API architectures for high performance.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">🛡️</div>
+              <div className="pillar-icon"><LucideIcon name="award" size={18} /></div>
               <h3>Enterprise RBAC Systems</h3>
               <p>Multi-tier Role-Based Access Control systems tailored for Admin, HR, Manager, Team Lead, and Employee roles.</p>
             </div>
@@ -675,64 +518,15 @@ export const App: React.FC = () => {
           <SkillsFilter skills={profile.skills} />
         </section>
 
-        {/* Featured Projects with GitHub Links & Category Filter */}
-        <section id="projects">
-          <div className="section-header">
-            <div className="section-eyebrow">GitHub Codebase Showcase</div>
-            <h2 className="section-title">All Featured Projects & Repositories</h2>
-            <p style={{ color: 'var(--text-muted)', marginTop: '8px' }}>
-              Direct source code repositories on <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>github.com/maheswari-pinneti</a>
-            </p>
-          </div>
+        {/* Project Explorer & Detailed Case Study Modal */}
+        <ProjectExplorer
+          projects={profile.projects}
+          selectedProject={selectedProject}
+          onSelectProject={handleSelectProject}
+        />
 
-          <div className="skills-tabs" style={{ marginBottom: '30px' }}>
-            <button className={`project-tab-btn ${projectFilter === 'all' ? 'active' : ''}`} onClick={() => setProjectFilter('all')}>All Projects ({profile.projects.length})</button>
-            <button className={`project-tab-btn ${projectFilter === 'powerbi' ? 'active' : ''}`} onClick={() => setProjectFilter('powerbi')}>📊 Power BI & Analytics</button>
-            <button className={`project-tab-btn ${projectFilter === 'aiml' ? 'active' : ''}`} onClick={() => setProjectFilter('aiml')}>🧠 AI / ML & Vision</button>
-            <button className={`project-tab-btn ${projectFilter === 'salesforce' ? 'active' : ''}`} onClick={() => setProjectFilter('salesforce')}>⚡ Salesforce & CRM</button>
-            <button className={`project-tab-btn ${projectFilter === 'frontend' ? 'active' : ''}`} onClick={() => setProjectFilter('frontend')}>⚛️ Frontend & React</button>
-            <button className={`project-tab-btn ${projectFilter === 'wordpress' ? 'active' : ''}`} onClick={() => setProjectFilter('wordpress')}>🌐 WordPress & Full Stack</button>
-          </div>
-
-          <div className="projects-grid">
-            {profile.projects
-              .filter(p => projectFilter === 'all' || p.category === projectFilter)
-              .map(project => (
-                <div key={project.id} className="project-card">
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                      <span style={{ fontSize: '1.8rem' }}>{project.icon}</span>
-                      <span className={`project-card-badge badge-${project.category}`}>
-                        {project.category.toUpperCase()}
-                      </span>
-                    </div>
-                    <h3 style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.35 }}>{project.title}</h3>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.6, marginTop: '8px' }}>
-                      {project.description}
-                    </p>
-                  </div>
-                  <div style={{ marginTop: '16px' }}>
-                    <div className="project-tags">
-                      {project.tags.map(t => (
-                        <span key={t} className="pill-tag">{t}</span>
-                      ))}
-                    </div>
-                    <div style={{ marginTop: '14px' }}>
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-github"
-                      >
-                        <span>View Code on GitHub</span>
-                        <span>↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-            ))}
-          </div>
-        </section>
+        {/* Engineering Showcase & Activity Changelog */}
+        <EngineeringActivity />
 
         {/* Experience Section */}
         <section id="experience">
@@ -1213,9 +1007,14 @@ export const App: React.FC = () => {
               Open to Frontend, WordPress, Salesforce, AI/ML, and Power BI Analytics opportunities.
             </p>
             <div className="contact-links">
-              <a href="mailto:pinnetimaheswari17@gmail.com" className="btn-primary">✉️ Email Me</a>
-              <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">LinkedIn</a>
-              <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">GitHub</a>
+              <button type="button" onClick={() => copyEmail()} className="btn-primary">
+                <LucideIcon name="copy" size={14} />
+                <span>{copiedToast ? 'Email Copied!' : 'Copy Email'}</span>
+              </button>
+              <a href="mailto:pinnetimaheswari17@gmail.com" className="btn-secondary">Email Me</a>
+              <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">LinkedIn ↗</a>
+              <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">GitHub ↗</a>
+              <button type="button" onClick={() => window.print()} className="btn-secondary">Resume PDF ↓</button>
             </div>
           </div>
 
@@ -1223,6 +1022,28 @@ export const App: React.FC = () => {
             © 2026 Maheswari Pinneti. React 18 • TypeScript • Salesforce • AI/ML • Power BI • WordPress.
           </p>
         </footer>
+
+        {/* Command Palette (Ctrl+K / Cmd+K) */}
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          projects={profile.projects}
+          onSelectProject={handleSelectProject}
+          onCopyEmail={() => copyEmail()}
+          onToggleTerminal={() => setIsTerminalOpen((prev) => !prev)}
+        />
+
+        {/* Back to Top Control */}
+        {showBackToTop && (
+          <button
+            type="button"
+            className="back-to-top-btn"
+            aria-label="Back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <LucideIcon name="arrow-up" size={16} />
+          </button>
+        )}
 
         {/* Copy Toast Feedback */}
         <div className={`copy-toast ${copiedToast ? 'show' : ''}`}>

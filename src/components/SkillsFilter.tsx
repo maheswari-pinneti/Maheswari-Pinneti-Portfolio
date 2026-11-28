@@ -40,7 +40,9 @@ export const SkillsFilter: React.FC<SkillsFilterProps> = ({ skills }) => {
       <div className="skills-grid">
         {filtered.map(skill => (
           <div key={skill.id} className="skill-card">
-            <div className="skill-icon-wrap">{skill.icon}</div>
+            <div className="skill-icon-wrap" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+              {skill.category === 'frontend' ? 'FE' : skill.category === 'salesforce' ? 'SF' : skill.category === 'powerbi' ? 'BI' : skill.category === 'wordpress' ? 'WP' : skill.category === 'aiml' ? 'ML' : 'SYS'}
+            </div>
             <div className="skill-info">
               <h4>{skill.name}</h4>
               <span>{skill.level}</span>

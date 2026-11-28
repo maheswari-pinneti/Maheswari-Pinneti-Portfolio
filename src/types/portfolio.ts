@@ -23,7 +23,7 @@ export interface SkillItem {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'powerbi' | 'aiml' | 'salesforce' | 'frontend' | 'wordpress';
+  category: 'powerbi' | 'aiml' | 'salesforce' | 'frontend' | 'wordpress' | 'backend';
   description: string;
   tags: string[];
   icon: string;
