@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { WordPressProfilePayload } from '../types/portfolio';
 import { LucideIcon } from './LucideIcon';
+import { InteractiveTerminal } from './InteractiveTerminal';
 
 interface DeveloperDashboardProps {
   profile: WordPressProfilePayload;
   onCopyEmail: (e: React.MouseEvent) => void;
+  isTerminalOpen: boolean;
+  onToggleTerminal: () => void;
+  onOpenPalette: () => void;
 }
 
 interface GitHubUserSummary {
@@ -14,7 +18,13 @@ interface GitHubUserSummary {
   bio: string | null;
 }
 
-export const DeveloperDashboard: React.FC<DeveloperDashboardProps> = ({ profile, onCopyEmail }) => {
+export const DeveloperDashboard: React.FC<DeveloperDashboardProps> = ({
+  profile,
+  onCopyEmail,
+  isTerminalOpen,
+  onToggleTerminal,
+  onOpenPalette
+}) => {
   const [ghData, setGhData] = useState<GitHubUserSummary | null>(null);
   const [ghStatus, setGhStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
 
@@ -74,10 +84,17 @@ export const DeveloperDashboard: React.FC<DeveloperDashboardProps> = ({ profile,
             Personal engineering workspace summarizing active projects, core frontend stack, work timeline, and verified GitHub profile.
           </p>
         </div>
-        <div className="dev-dash-date-pill">
-          <span>{todayFormatted}</span>
-          <span className="dev-dash-sep">·</span>
-          <span className="dev-dash-role-tag">Frontend Developer</span>
+        <div className="dev-dash-header-actions">
+          <div className="dev-dash-date-pill">
+            <span>{todayFormatted}</span>
+            <span className="dev-dash-sep">·</span>
+            <span className="dev-dash-role-tag">Frontend Developer</span>
+          </div>
+          <button type="button" className="dev-cmd-trigger" onClick={onOpenPalette}>
+            <LucideIcon name="search" size={14} />
+            <span>Quick Search</span>
+            <kbd className="cmd-kbd">Ctrl K</kbd>
+          </button>
         </div>
       </div>
 
@@ -293,6 +310,13 @@ export const DeveloperDashboard: React.FC<DeveloperDashboardProps> = ({ profile,
           </div>
         </div>
       </div>
+
+      {/* Optional Interactive Terminal */}
+      <InteractiveTerminal
+        profile={profile}
+        isOpen={isTerminalOpen}
+        onToggle={onToggleTerminal}
+      />
     </section>
   );
 };

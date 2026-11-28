@@ -4,8 +4,11 @@ import { ProfileCard3D } from './components/ProfileCard3D';
 import { SkillsFilter } from './components/SkillsFilter';
 import { LucideIcon } from './components/LucideIcon';
 import { DeveloperDashboard } from './components/DeveloperDashboard';
+import { CommandPalette } from './components/CommandPalette';
+import { ProjectExplorer } from './components/ProjectExplorerModal';
+import { EngineeringActivity } from './components/EngineeringActivity';
 import { fetchProfileData, defaultProfileData } from './services/wpApi';
-import { WordPressProfilePayload } from './types/portfolio';
+import { ProjectItem, WordPressProfilePayload } from './types/portfolio';
 
 export const App: React.FC = () => {
   const [profile, setProfile] = useState<WordPressProfilePayload>(defaultProfileData);
@@ -15,7 +18,11 @@ export const App: React.FC = () => {
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
   const [isCardFlipped, setIsCardFlipped] = useState<boolean>(false);
   const [copiedToast, setCopiedToast] = useState<boolean>(false);
-  const [projectFilter, setProjectFilter] = useState<string>('all');
+  const [isPaletteOpen, setIsPaletteOpen] = useState<boolean>(false);
+  const [isTerminalOpen, setIsTerminalOpen] = useState<boolean>(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('about');
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loadingPct, setLoadingPct] = useState<number>(0);
 
@@ -43,12 +50,85 @@ export const App: React.FC = () => {
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  const copyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const copyEmail = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
     navigator.clipboard.writeText('pinnetimaheswari17@gmail.com');
     setCopiedToast(true);
     setTimeout(() => setCopiedToast(false), 2500);
   };
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get('project');
+    if (projectId) {
+      const found = profile.projects.find((p) => p.id === projectId);
+      if (found) setSelectedProject(found);
+    }
+  }, [profile.projects]);
+
+  const handleSelectProject = (project: ProjectItem | null) => {
+    setSelectedProject(project);
+    const url = new URL(window.location.href);
+    if (project) {
+      url.searchParams.set('project', project.id);
+    } else {
+      url.searchParams.delete('project');
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const sectionIds = [
+      'about',
+      'profile-dossier',
+      'pillars',
+      'skills',
+      'projects',
+      'engineering',
+      'activity',
+      'experience',
+      'education',
+      'volunteering',
+      'publications',
+      'certifications',
+      'contact'
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
+  }, [isLoading]);
 
   const getGreetingInfo = () => {
     const hour = new Date().getHours();
@@ -225,72 +305,34 @@ export const App: React.FC = () => {
         </div>
 
         <ul className="sidebar-nav">
-          <li>
-            <a href="#about" className="sidebar-link active" data-tooltip="About" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="user" /></span>
-              <span className="sidebar-link-label">About</span>
-            </a>
-          </li>
-          <li>
-            <a href="#profile-dossier" className="sidebar-link" data-tooltip="Overview" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="layout-grid" /></span>
-              <span className="sidebar-link-label">Overview</span>
-            </a>
-          </li>
-          <li>
-            <a href="#pillars" className="sidebar-link" data-tooltip="Focus Areas" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="layers" /></span>
-              <span className="sidebar-link-label">Focus Areas</span>
-            </a>
-          </li>
-          <li>
-            <a href="#skills" className="sidebar-link" data-tooltip="Skills & Tools" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="code-2" /></span>
-              <span className="sidebar-link-label">Skills & Tools</span>
-            </a>
-          </li>
-          <li>
-            <a href="#projects" className="sidebar-link" data-tooltip="Projects" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="folder-git-2" /></span>
-              <span className="sidebar-link-label">Projects</span>
-            </a>
-          </li>
-          <li>
-            <a href="#experience" className="sidebar-link" data-tooltip="Experience" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="briefcase" /></span>
-              <span className="sidebar-link-label">Experience</span>
-            </a>
-          </li>
-          <li>
-            <a href="#education" className="sidebar-link" data-tooltip="Education" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="graduation-cap" /></span>
-              <span className="sidebar-link-label">Education</span>
-            </a>
-          </li>
-          <li>
-            <a href="#volunteering" className="sidebar-link" data-tooltip="Volunteering" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="users" /></span>
-              <span className="sidebar-link-label">Volunteering</span>
-            </a>
-          </li>
-          <li>
-            <a href="#publications" className="sidebar-link" data-tooltip="Publications" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="book-open" /></span>
-              <span className="sidebar-link-label">Publications</span>
-            </a>
-          </li>
-          <li>
-            <a href="#certifications" className="sidebar-link" data-tooltip="Certifications" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="award" /></span>
-              <span className="sidebar-link-label">Certifications</span>
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className="sidebar-link" data-tooltip="Contact" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon"><LucideIcon name="mail" /></span>
-              <span className="sidebar-link-label">Contact</span>
-            </a>
-          </li>
+          {[
+            { id: 'about', label: 'About', icon: 'user' as const },
+            { id: 'profile-dossier', label: 'Overview', icon: 'layout-grid' as const },
+            { id: 'pillars', label: 'Focus Areas', icon: 'layers' as const },
+            { id: 'skills', label: 'Skills & Tools', icon: 'code-2' as const },
+            { id: 'projects', label: 'Projects', icon: 'folder-git-2' as const },
+            { id: 'engineering', label: 'Engineering', icon: 'cpu' as const },
+            { id: 'activity', label: 'Activity', icon: 'activity' as const },
+            { id: 'experience', label: 'Experience', icon: 'briefcase' as const },
+            { id: 'education', label: 'Education', icon: 'graduation-cap' as const },
+            { id: 'volunteering', label: 'Volunteering', icon: 'users' as const },
+            { id: 'publications', label: 'Publications', icon: 'book-open' as const },
+            { id: 'certifications', label: 'Certifications', icon: 'award' as const },
+            { id: 'contact', label: 'Contact', icon: 'mail' as const }
+          ].map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className={`sidebar-link ${activeSection === item.id ? 'active' : ''}`}
+                data-tooltip={item.label}
+                aria-current={activeSection === item.id ? 'location' : undefined}
+                onClick={() => setIsMobileOpen(false)}
+              >
+                <span className="sidebar-link-icon"><LucideIcon name={item.icon} /></span>
+                <span className="sidebar-link-label">{item.label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="sidebar-footer">
@@ -328,6 +370,16 @@ export const App: React.FC = () => {
               <span className="status-dot"></span>
               <span>Open to roles</span>
             </div>
+            <button
+              type="button"
+              className="header-action-btn"
+              title="Open Command Palette (Ctrl+K)"
+              onClick={() => setIsPaletteOpen(true)}
+            >
+              <LucideIcon name="search" size={14} />
+              <span className="header-btn-text">Search</span>
+              <kbd className="cmd-kbd">⌘K</kbd>
+            </button>
             <button
               id="header-flip-btn"
               className="header-action-btn"
@@ -402,7 +454,13 @@ export const App: React.FC = () => {
         </section>
 
         {/* Developer Workspace Dashboard */}
-        <DeveloperDashboard profile={profile} onCopyEmail={copyEmail} />
+        <DeveloperDashboard
+          profile={profile}
+          onCopyEmail={copyEmail}
+          isTerminalOpen={isTerminalOpen}
+          onToggleTerminal={() => setIsTerminalOpen((prev) => !prev)}
+          onOpenPalette={() => setIsPaletteOpen(true)}
+        />
 
         {/* Core Capabilities */}
         <section id="pillars">
@@ -460,64 +518,15 @@ export const App: React.FC = () => {
           <SkillsFilter skills={profile.skills} />
         </section>
 
-        {/* Featured Projects with GitHub Links & Category Filter */}
-        <section id="projects">
-          <div className="section-header">
-            <div className="section-eyebrow">GitHub Codebase Showcase</div>
-            <h2 className="section-title">All Featured Projects & Repositories</h2>
-            <p style={{ color: 'var(--text-muted)', marginTop: '8px' }}>
-              Direct source code repositories on <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>github.com/maheswari-pinneti</a>
-            </p>
-          </div>
+        {/* Project Explorer & Detailed Case Study Modal */}
+        <ProjectExplorer
+          projects={profile.projects}
+          selectedProject={selectedProject}
+          onSelectProject={handleSelectProject}
+        />
 
-          <div className="skills-tabs" style={{ marginBottom: '30px' }}>
-            <button className={`project-tab-btn ${projectFilter === 'all' ? 'active' : ''}`} onClick={() => setProjectFilter('all')}>All Projects ({profile.projects.length})</button>
-            <button className={`project-tab-btn ${projectFilter === 'powerbi' ? 'active' : ''}`} onClick={() => setProjectFilter('powerbi')}>📊 Power BI & Analytics</button>
-            <button className={`project-tab-btn ${projectFilter === 'aiml' ? 'active' : ''}`} onClick={() => setProjectFilter('aiml')}>🧠 AI / ML & Vision</button>
-            <button className={`project-tab-btn ${projectFilter === 'salesforce' ? 'active' : ''}`} onClick={() => setProjectFilter('salesforce')}>⚡ Salesforce & CRM</button>
-            <button className={`project-tab-btn ${projectFilter === 'frontend' ? 'active' : ''}`} onClick={() => setProjectFilter('frontend')}>⚛️ Frontend & React</button>
-            <button className={`project-tab-btn ${projectFilter === 'wordpress' ? 'active' : ''}`} onClick={() => setProjectFilter('wordpress')}>🌐 WordPress & Full Stack</button>
-          </div>
-
-          <div className="projects-grid">
-            {profile.projects
-              .filter(p => projectFilter === 'all' || p.category === projectFilter)
-              .map(project => (
-                <div key={project.id} className="project-card">
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                      <span style={{ fontSize: '1.8rem' }}>{project.icon}</span>
-                      <span className={`project-card-badge badge-${project.category}`}>
-                        {project.category.toUpperCase()}
-                      </span>
-                    </div>
-                    <h3 style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.35 }}>{project.title}</h3>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.6, marginTop: '8px' }}>
-                      {project.description}
-                    </p>
-                  </div>
-                  <div style={{ marginTop: '16px' }}>
-                    <div className="project-tags">
-                      {project.tags.map(t => (
-                        <span key={t} className="pill-tag">{t}</span>
-                      ))}
-                    </div>
-                    <div style={{ marginTop: '14px' }}>
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-github"
-                      >
-                        <span>View Code on GitHub</span>
-                        <span>↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-            ))}
-          </div>
-        </section>
+        {/* Engineering Showcase & Activity Changelog */}
+        <EngineeringActivity />
 
         {/* Experience Section */}
         <section id="experience">
@@ -998,9 +1007,14 @@ export const App: React.FC = () => {
               Open to Frontend, WordPress, Salesforce, AI/ML, and Power BI Analytics opportunities.
             </p>
             <div className="contact-links">
-              <a href="mailto:pinnetimaheswari17@gmail.com" className="btn-primary">✉️ Email Me</a>
-              <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">LinkedIn</a>
-              <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">GitHub</a>
+              <button type="button" onClick={() => copyEmail()} className="btn-primary">
+                <LucideIcon name="copy" size={14} />
+                <span>{copiedToast ? 'Email Copied!' : 'Copy Email'}</span>
+              </button>
+              <a href="mailto:pinnetimaheswari17@gmail.com" className="btn-secondary">Email Me</a>
+              <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">LinkedIn ↗</a>
+              <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="btn-secondary">GitHub ↗</a>
+              <button type="button" onClick={() => window.print()} className="btn-secondary">Resume PDF ↓</button>
             </div>
           </div>
 
@@ -1008,6 +1022,28 @@ export const App: React.FC = () => {
             © 2026 Maheswari Pinneti. React 18 • TypeScript • Salesforce • AI/ML • Power BI • WordPress.
           </p>
         </footer>
+
+        {/* Command Palette (Ctrl+K / Cmd+K) */}
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          projects={profile.projects}
+          onSelectProject={handleSelectProject}
+          onCopyEmail={() => copyEmail()}
+          onToggleTerminal={() => setIsTerminalOpen((prev) => !prev)}
+        />
+
+        {/* Back to Top Control */}
+        {showBackToTop && (
+          <button
+            type="button"
+            className="back-to-top-btn"
+            aria-label="Back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <LucideIcon name="arrow-up" size={16} />
+          </button>
+        )}
 
         {/* Copy Toast Feedback */}
         <div className={`copy-toast ${copiedToast ? 'show' : ''}`}>

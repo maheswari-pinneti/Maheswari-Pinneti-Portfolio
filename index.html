@@ -1842,6 +1842,18 @@
         </a>
       </li>
       <li>
+        <a href="#engineering" class="sidebar-link" data-tooltip="Engineering">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg></span>
+          <span class="sidebar-link-label">Engineering</span>
+        </a>
+      </li>
+      <li>
+        <a href="#activity" class="sidebar-link" data-tooltip="Activity">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+          <span class="sidebar-link-label">Activity</span>
+        </a>
+      </li>
+      <li>
         <a href="#experience" class="sidebar-link" data-tooltip="Experience">
           <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
           <span class="sidebar-link-label">Experience</span>
@@ -1924,6 +1936,10 @@
           <span class="status-dot"></span>
           <span>Open to roles</span>
         </div>
+        <button id="header-cmd-btn" type="button" class="header-action-btn" title="Open Command Palette (Ctrl+K)">
+          <span class="header-btn-text">Search</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
         <button id="header-flip-btn" class="header-action-btn" title="Flip Profile Card">
           <span class="header-btn-text">Flip Card</span>
         </button>
@@ -2413,6 +2429,25 @@
           </div>
         </div>
       </div>
+      <!-- Optional Interactive Workspace Terminal -->
+      <div id="dev-terminal-widget" class="dev-widget" style="margin-top: 20px;">
+        <div class="dev-widget-header">
+          <div class="dev-widget-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <h3>Interactive Workspace Terminal</h3>
+          </div>
+          <button type="button" id="dev-terminal-toggle" class="dev-ql-item" aria-expanded="false" aria-controls="dev-terminal-body">Open Terminal</button>
+        </div>
+        <div id="dev-terminal-body" style="display:none; margin-top:12px; background:#09090b; border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px; font-family:var(--font-mono);">
+          <div id="dev-terminal-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;" aria-label="Quick terminal commands"></div>
+          <div id="dev-terminal-output" role="log" aria-live="polite" style="max-height:220px; overflow-y:auto; font-size:0.8rem; line-height:1.55; padding:6px 4px; white-space:pre-wrap; color:#a1a1aa;">Maheswari Pinneti — Developer Workspace Shell. Type "help" for available commands.</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08);">
+            <span style="color:#34d399; font-size:0.78rem; flex-shrink:0;" aria-hidden="true">maheswari@dev:~$</span>
+            <input id="dev-term-input" type="text" placeholder="Type a command (help, projects, skills)..." aria-label="Terminal command input" autocomplete="off" spellcheck="false" style="flex:1; min-width:0; background:transparent; border:none; outline:none; color:#fafafa; font-family:var(--font-mono); font-size:0.82rem;" />
+            <button type="button" id="dev-term-run" class="dev-ql-item">Run</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Core Capabilities Pillars -->
@@ -2493,6 +2528,15 @@
         </p>
       </div>
 
+      <!-- Project Search & Technology Filters -->
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:10px; color:var(--text-muted);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="project-search-input" type="search" placeholder="Search projects by name, problem, or stack..." aria-label="Search projects" style="flex:1; background:transparent; border:none; outline:none; color:#fafafa; font-size:0.9rem;" />
+        </div>
+        <div id="project-tech-chips" style="display:flex; flex-wrap:wrap; gap:8px;" role="group" aria-label="Filter by technology"></div>
+      </div>
+
       <!-- Project Category Filter Tabs -->
       <div class="skills-tabs" id="project-filter-tabs" style="margin-bottom: 28px;">
         <button class="project-tab-btn active" data-filter="all">All (14)</button>
@@ -2505,6 +2549,51 @@
 
       <div class="projects-grid" id="projects-grid">
         <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- Engineering Showcase -->
+    <section id="engineering">
+      <div class="section-header">
+        <div class="section-eyebrow">04b / Architecture & Patterns</div>
+        <h2 class="section-title">Engineering Showcase</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Real technical implementation patterns from this portfolio and enterprise React dashboards.
+        </p>
+      </div>
+      <div id="eng-showcase-root" class="dev-workspace-grid"></div>
+    </section>
+
+    <!-- Activity & Changelog -->
+    <section id="activity">
+      <div class="section-header">
+        <div class="section-eyebrow">04c / Milestones & Updates</div>
+        <h2 class="section-title">Activity & Changelog</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Verified engineering milestones and recent public GitHub repository updates.
+        </p>
+      </div>
+      <div class="dev-workspace-grid">
+        <div class="dev-widget">
+          <div class="dev-widget-header">
+            <div class="dev-widget-title"><h3>Engineering Changelog</h3></div>
+            <span class="dev-mini-tag">Verified</span>
+          </div>
+          <div class="dev-mini-timeline">
+            <div class="dev-mini-tl-row"><div class="dev-mini-tl-period">Oct 2026 – Present</div><div class="dev-mini-tl-role">AI Education & Certifications Platform (Stackly)</div><div class="dev-mini-tl-org">Modular React.js & TypeScript interfaces for assessments and certificates.</div></div>
+            <div class="dev-mini-tl-row"><div class="dev-mini-tl-period">Jul 2026 – Oct 2026</div><div class="dev-mini-tl-role">Multi-Tier RBAC Dashboards</div><div class="dev-mini-tl-org">5 role-based views (Admin, HR, Manager, Team Lead, Employee) with MUI, Redux Toolkit & React Query.</div></div>
+            <div class="dev-mini-tl-row"><div class="dev-mini-tl-period">Nov 2025 – Jul 2026</div><div class="dev-mini-tl-role">Salesforce LWC & Power BI Engineering</div><div class="dev-mini-tl-org">Custom LWC, Apex/SOQL automations, and Power BI KPI dashboards at Trishana Technologies.</div></div>
+          </div>
+        </div>
+        <div class="dev-widget">
+          <div class="dev-widget-header">
+            <div class="dev-widget-title"><h3>Recent GitHub Repositories</h3></div>
+            <span id="activity-gh-badge" class="dev-mini-tag">Syncing…</span>
+          </div>
+          <div id="activity-gh-repos" style="display:flex; flex-direction:column; gap:10px; color:var(--text-muted); font-size:0.86rem;">
+            Loading recent repositories from GitHub…
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2984,7 +3073,8 @@
           </p>
         </div>
         <div class="contact-links">
-          <a href="mailto:pinnetimaheswari17@gmail.com" class="btn-primary">Email Me</a>
+          <button type="button" class="btn-primary" onclick="copyEmailToClipboard(event)">Copy Email</button>
+          <a href="mailto:pinnetimaheswari17@gmail.com" class="btn-secondary">Email Me</a>
           <button type="button" class="btn-secondary" onclick="window.print()">Save Resume (PDF)</button>
           <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn ↗</a>
           <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-secondary">GitHub ↗</a>
@@ -3016,6 +3106,26 @@
     </footer>
 
   </div>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div id="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Command Palette" style="display:none; position:fixed; inset:0; z-index:9500; background:rgba(9,9,11,0.78); backdrop-filter:blur(8px); align-items:flex-start; justify-content:center; padding:10vh 16px 24px;">
+    <div style="width:100%; max-width:620px; background:#111114; border:1px solid rgba(255,255,255,0.14); border-radius:14px; overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,0.65);">
+      <div style="display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.08); color:var(--text-muted);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-palette-input" type="text" placeholder="Type a section, project, or action (Projects, Resume, GitHub)..." aria-label="Search commands and sections" style="flex:1; background:transparent; border:none; outline:none; color:#fafafa; font-size:0.94rem;" />
+        <kbd class="cmd-kbd">ESC</kbd>
+      </div>
+      <div id="cmd-palette-list" role="listbox" style="max-height:360px; overflow-y:auto; padding:8px;"></div>
+      <div style="display:flex; gap:16px; padding:10px 16px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.72rem; font-family:var(--font-mono); color:var(--text-dim);">
+        <span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top-btn" type="button" aria-label="Back to top" style="display:none; position:fixed; right:24px; bottom:24px; z-index:800; width:42px; height:42px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:#18181b; color:#fafafa; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+  </button>
 
   <!-- Project Case Study Modal -->
   <div id="case-study-modal" class="case-study-backdrop" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title">
@@ -4026,6 +4136,277 @@
       }
 
       requestAnimationFrame(updateLoader);
+    })();
+
+    // -------------------------------------------------------------
+    // 9. Advanced Dashboard Enhancements (Explorer Search/Tech,
+    //    Terminal, Command Palette, Engineering Showcase, Activity, Back-to-Top)
+    // -------------------------------------------------------------
+    (function initAdvancedDashboard() {
+      // A. Project Explorer Search + Tech Chips + Shareable URLs
+      const searchInput = document.getElementById('project-search-input');
+      const techChipsEl = document.getElementById('project-tech-chips');
+      let activeCategory = 'all';
+      let activeTech = 'all';
+      let searchQuery = '';
+
+      if (techChipsEl && typeof projectsData !== 'undefined') {
+        const tagCounts = new Map();
+        projectsData.forEach(p => p.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+        const topTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 7).map(e => e[0]);
+        techChipsEl.innerHTML = ['all', ...topTags].map(tag => `
+          <button type="button" class="project-tab-btn ${tag === 'all' ? 'active' : ''}" data-tech="${tag}" style="font-size:0.74rem; padding:4px 10px;">
+            ${tag === 'all' ? 'All Tech' : tag}
+          </button>
+        `).join('');
+
+        techChipsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-tech]');
+          if (!btn) return;
+          activeTech = btn.getAttribute('data-tech') || 'all';
+          techChipsEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+          applyProjectFilters();
+        });
+      }
+
+      const catTabs = document.getElementById('project-filter-tabs');
+      if (catTabs) {
+        catTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-filter]');
+          if (!btn) return;
+          activeCategory = btn.getAttribute('data-filter') || 'all';
+          applyProjectFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = (e.target.value || '').trim().toLowerCase();
+          applyProjectFilters();
+        });
+      }
+
+      function applyProjectFilters() {
+        if (!projectsGrid || typeof projectsData === 'undefined') return;
+        const filtered = projectsData.filter(p => {
+          const catOk = activeCategory === 'all' || p.category === activeCategory;
+          const techOk = activeTech === 'all' || p.tags.includes(activeTech);
+          const qOk = !searchQuery || p.title.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery) || p.tags.some(t => t.toLowerCase().includes(searchQuery));
+          return catOk && techOk && qOk;
+        });
+        projectsGrid.innerHTML = '';
+        if (filtered.length === 0) {
+          projectsGrid.innerHTML = '<div style="grid-column:1/-1; padding:32px; text-align:center; border:1px dashed rgba(255,255,255,0.12); border-radius:12px; color:var(--text-muted);">No projects match the current filters.</div>';
+          return;
+        }
+        filtered.forEach((p, idx) => {
+          const card = document.createElement('div');
+          card.className = 'project-card';
+          const tagsHtml = p.tags.map(t => `<span class="pill-tag">${t}</span>`).join('');
+          card.innerHTML = `
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                ${getCategoryBadge(p.category)}
+                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-dim);">0${idx + 1}</span>
+              </div>
+              <h3 style="color:#fafafa; font-size:1.15rem; font-weight:600; line-height:1.35;">${p.title}</h3>
+              <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.6; margin-top:8px;">${p.description}</p>
+            </div>
+            <div style="margin-top:18px;">
+              <div class="project-tags">${tagsHtml}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button type="button" class="btn-github case-study-trigger" style="cursor:pointer;"><span>Case Study</span></button>
+                <a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="btn-github"><span>GitHub</span> <span>↗</span></a>
+              </div>
+            </div>
+          `;
+          const csBtn = card.querySelector('.case-study-trigger');
+          if (csBtn) csBtn.addEventListener('click', () => {
+            openCaseStudy(p);
+            const url = new URL(window.location.href);
+            url.searchParams.set('project', p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32));
+            window.history.replaceState({}, '', url.toString());
+          });
+          projectsGrid.appendChild(card);
+        });
+      }
+
+      // Deep-link ?project= check on initial load
+      const initSlug = new URLSearchParams(window.location.search).get('project');
+      if (initSlug && typeof projectsData !== 'undefined') {
+        const match = projectsData.find(p => p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32) === initSlug);
+        if (match) setTimeout(() => openCaseStudy(match), 3200);
+      }
+
+      // B. Engineering Showcase
+      const engRoot = document.getElementById('eng-showcase-root');
+      if (engRoot) {
+        const topics = [
+          { tag: 'Stackly · Dynamic RBAC', title: 'Multi-Tier Role-Based UI', desc: 'Structured 5-tier access control (Admin, HR, Manager, Team Lead, Employee) in React, TypeScript, and MUI using typed capability selectors.', code: 'const canView = (role, cap) => ROLE_POLICIES[role]?.includes(cap) ?? false;' },
+          { tag: 'Portfolio · REST & GitHub', title: 'Resilient API Hydration', desc: 'Non-blocking WordPress REST and GitHub API integration with deterministic static fallbacks when offline or rate-limited.', code: "fetch('https://api.github.com/users/maheswari-pinneti').then(r => r.json()).catch(() => fallback());" }
+        ];
+        engRoot.innerHTML = topics.map(t => `
+          <div class="dev-widget">
+            <div class="dev-widget-header"><span class="dev-mini-tag">${t.tag}</span></div>
+            <h3 style="color:#fafafa; font-size:1.05rem; margin-bottom:8px;">${t.title}</h3>
+            <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.55; margin-bottom:12px;">${t.desc}</p>
+            <pre style="margin:0; padding:10px; background:#09090b; border:1px solid rgba(255,255,255,0.08); border-radius:8px; font-family:var(--font-mono); font-size:0.75rem; color:#d4d4d8; overflow-x:auto;"><code>${t.code}</code></pre>
+          </div>
+        `).join('');
+      }
+
+      // C. Live GitHub Recent Repositories for Activity & Changelog
+      const repoListEl = document.getElementById('activity-gh-repos');
+      const repoBadgeEl = document.getElementById('activity-gh-badge');
+      if (repoListEl) {
+        fetch('https://api.github.com/users/maheswari-pinneti/repos?sort=updated&per_page=4')
+          .then(r => { if (!r.ok) throw new Error('GitHub error'); return r.json(); })
+          .then(repos => {
+            if (!Array.isArray(repos) || repos.length === 0) throw new Error('Empty');
+            if (repoBadgeEl) repoBadgeEl.textContent = 'Live API';
+            repoListEl.innerHTML = repos.map(repo => `
+              <a href="${repo.html_url}" target="_blank" rel="noreferrer" style="display:flex; justify-content:space-between; gap:10px; padding:9px 11px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02); text-decoration:none; color:inherit;">
+                <div>
+                  <div style="font-weight:600; color:#fafafa; font-size:0.86rem;">${repo.name}</div>
+                  <div style="color:var(--text-muted); font-size:0.76rem; margin-top:2px;">${repo.description || 'Public repository'}</div>
+                </div>
+                <span class="dev-mini-tag" style="align-self:center; flex-shrink:0;">${repo.language || 'Repo'}</span>
+              </a>
+            `).join('');
+          })
+          .catch(() => {
+            if (repoBadgeEl) repoBadgeEl.textContent = 'Profile';
+            repoListEl.innerHTML = '<p>Browse repositories directly at <a href="https://github.com/maheswari-pinneti?tab=repositories" target="_blank" rel="noreferrer" style="color:#fafafa; text-decoration:underline;">github.com/maheswari-pinneti</a>.</p>';
+          });
+      }
+
+      // D. Interactive Workspace Terminal
+      const termToggle = document.getElementById('dev-terminal-toggle');
+      const termBody = document.getElementById('dev-terminal-body');
+      const termOut = document.getElementById('dev-terminal-output');
+      const termIn = document.getElementById('dev-term-input');
+      const termRun = document.getElementById('dev-term-run');
+      const termChips = document.getElementById('dev-terminal-chips');
+      const cmds = ['help', 'about', 'projects', 'skills', 'experience', 'contact', 'github', 'resume', 'clear'];
+
+      function runTerm(raw) {
+        const c = (raw || '').trim().toLowerCase();
+        if (!c || !termOut) return;
+        if (c === 'clear') { termOut.textContent = ''; if (termIn) termIn.value = ''; return; }
+        const map = {
+          help: 'Commands: help, about, projects, skills, experience, contact, github, resume, clear',
+          about: 'Maheswari Pinneti — Frontend Developer (React, TypeScript, Salesforce LWC, Power BI) in Bengaluru.',
+          projects: typeof projectsData !== 'undefined' ? `Repositories (${projectsData.length}): ` + projectsData.slice(0, 5).map(p => p.title).join(' · ') : 'See #projects section.',
+          skills: 'Frontend: React.js, TypeScript, JS (ES6+) | State: Redux Toolkit, React Query | UI: MUI, Recharts',
+          experience: 'Stackly (Jul 2026–Present) | Trishana Technologies (Nov 2025–Jul 2026) | Programmers.io (Sep–Nov 2024)',
+          contact: 'Email: pinnetimaheswari17@gmail.com | LinkedIn: /in/maheswari-pinneti | GitHub: @maheswari-pinneti',
+          github: 'Opening GitHub profile...',
+          resume: 'Opening Resume PDF print dialog...'
+        };
+        if (c === 'github') window.open('https://github.com/maheswari-pinneti', '_blank', 'noopener,noreferrer');
+        if (c === 'resume') setTimeout(() => window.print(), 120);
+        const out = map[c] || `Command not found: "${c}". Type "help".`;
+        termOut.textContent += `\n$ ${raw.trim()}\n${out}`;
+        termOut.scrollTop = termOut.scrollHeight;
+        if (termIn) termIn.value = '';
+      }
+
+      if (termChips) {
+        termChips.innerHTML = cmds.map(c => `<button type="button" class="dev-ql-item" style="font-size:0.7rem; padding:3px 8px;" data-cmd="${c}">${c}</button>`).join('');
+        termChips.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-cmd]');
+          if (btn) runTerm(btn.getAttribute('data-cmd'));
+        });
+      }
+      if (termToggle && termBody) {
+        termToggle.addEventListener('click', () => {
+          const open = termBody.style.display === 'none';
+          termBody.style.display = open ? 'block' : 'none';
+          termToggle.textContent = open ? 'Hide Terminal' : 'Open Terminal';
+          termToggle.setAttribute('aria-expanded', String(open));
+          if (open && termIn) termIn.focus();
+        });
+      }
+      if (termRun && termIn) termRun.addEventListener('click', () => runTerm(termIn.value));
+      if (termIn) termIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runTerm(termIn.value); } });
+
+      // E. Command Palette (Ctrl+K / Cmd+K)
+      const cmdModal = document.getElementById('cmd-palette-modal');
+      const cmdInput = document.getElementById('cmd-palette-input');
+      const cmdList = document.getElementById('cmd-palette-list');
+      const headerCmdBtn = document.getElementById('header-cmd-btn');
+      let cmdItems = [
+        { label: 'About', hint: 'Profile & 3D Card', run: () => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Developer Dashboard', hint: 'Overview', run: () => document.querySelector('#profile-dossier')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Projects', hint: 'Project Explorer', run: () => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Engineering Showcase', hint: 'Architecture', run: () => document.querySelector('#engineering')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Activity & Changelog', hint: 'GitHub & Milestones', run: () => document.querySelector('#activity')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Experience', hint: 'Work History', run: () => document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Skills', hint: 'Tech Stack', run: () => document.querySelector('#skills')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Education', hint: 'Academic', run: () => document.querySelector('#education')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Contact', hint: 'Email & Form', run: () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'GitHub', hint: 'github.com/maheswari-pinneti', run: () => window.open('https://github.com/maheswari-pinneti', '_blank', 'noopener,noreferrer') },
+        { label: 'LinkedIn', hint: 'linkedin.com/in/maheswari-pinneti', run: () => window.open('https://linkedin.com/in/maheswari-pinneti', '_blank', 'noopener,noreferrer') },
+        { label: 'Resume PDF', hint: 'Print / Save PDF', run: () => setTimeout(() => window.print(), 100) }
+      ];
+      let cmdIdx = 0;
+
+      function renderCmdList(q = '') {
+        if (!cmdList) return;
+        const term = q.trim().toLowerCase();
+        const matches = term ? cmdItems.filter(i => i.label.toLowerCase().includes(term) || i.hint.toLowerCase().includes(term)) : cmdItems;
+        cmdIdx = Math.min(cmdIdx, Math.max(0, matches.length - 1));
+        cmdList.innerHTML = matches.length ? matches.map((m, i) => `
+          <button type="button" data-cidx="${i}" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:none; border-radius:8px; cursor:pointer; text-align:left; background:${i === cmdIdx ? 'rgba(255,255,255,0.08)' : 'transparent'}; color:#fafafa; font-size:0.88rem;">
+            <span>${m.label}</span>
+            <span style="font-size:0.74rem; color:var(--text-dim);">${m.hint}</span>
+          </button>
+        `).join('') : '<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.86rem;">No matching commands.</div>';
+        cmdList._matches = matches;
+      }
+
+      function openCmdPalette() {
+        if (!cmdModal) return;
+        cmdModal.style.display = 'flex';
+        cmdIdx = 0;
+        if (cmdInput) { cmdInput.value = ''; renderCmdList(''); cmdInput.focus(); }
+      }
+      function closeCmdPalette() { if (cmdModal) cmdModal.style.display = 'none'; }
+
+      if (headerCmdBtn) headerCmdBtn.addEventListener('click', openCmdPalette);
+      if (cmdModal) cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmdPalette(); });
+      if (cmdList) cmdList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cidx]');
+        if (!btn) return;
+        const m = cmdList._matches?.[Number(btn.getAttribute('data-cidx'))];
+        if (m) { closeCmdPalette(); m.run(); }
+      });
+      if (cmdInput) cmdInput.addEventListener('input', (e) => { cmdIdx = 0; renderCmdList(e.target.value); });
+      if (cmdInput) cmdInput.addEventListener('keydown', (e) => {
+        const matches = cmdList?._matches || [];
+        if (e.key === 'ArrowDown' && matches.length) { e.preventDefault(); cmdIdx = (cmdIdx + 1) % matches.length; renderCmdList(cmdInput.value); }
+        else if (e.key === 'ArrowUp' && matches.length) { e.preventDefault(); cmdIdx = (cmdIdx - 1 + matches.length) % matches.length; renderCmdList(cmdInput.value); }
+        else if (e.key === 'Enter' && matches[cmdIdx]) { e.preventDefault(); closeCmdPalette(); matches[cmdIdx].run(); }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdModal && cmdModal.style.display === 'flex') closeCmdPalette();
+          else openCmdPalette();
+        } else if (e.key === 'Escape') {
+          closeCmdPalette();
+        }
+      });
+
+      // F. Back-to-top button
+      const backTopBtn = document.getElementById('back-to-top-btn');
+      if (backTopBtn) {
+        window.addEventListener('scroll', () => {
+          backTopBtn.style.display = window.scrollY > 420 ? 'inline-flex' : 'none';
+        }, { passive: true });
+        backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
     })();
   </script>
 </body>
