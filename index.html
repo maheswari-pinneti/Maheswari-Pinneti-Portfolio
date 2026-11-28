@@ -13,22 +13,22 @@
 
   <style>
     :root {
-      --bg-dark: #080b12;
-      --bg-card: rgba(14, 20, 33, 0.72);
+      --bg-dark: #09090b;
+      --bg-card: #111114;
       --bg-card-border: rgba(255, 255, 255, 0.08);
-      --accent-cyan: #06b6d4;
+      --accent-cyan: #38bdf8;
       --accent-blue: #3b82f6;
-      --accent-violet: #8b5cf6;
+      --accent-violet: #a78bfa;
       --accent-wp: #21759b;
       --accent-salesforce: #00a1e0;
       --accent-powerbi: #f59e0b;
       --accent-ai: #10b981;
       --accent-react: #61dafb;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --text-main: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -38,22 +38,14 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       min-height: 100vh;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(33, 117, 155, 0.05) 0%, transparent 60%);
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.04), transparent);
     }
 
     #bg-canvas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.45;
+      display: none;
     }
 
     :root {
@@ -965,38 +957,37 @@
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
 
     .hero-title {
-      font-family: var(--font-display); font-size: clamp(2.3rem, 4.8vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em;
+      font-family: var(--font-display); font-size: clamp(2.25rem, 4.4vw, 3.35rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; color: #fafafa;
     }
     .gradient-text {
-      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 40%, #f472b6 80%, #fbbf24 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero-subtitle { font-size: 1.12rem; color: var(--text-muted); max-width: 580px; }
+    .hero-subtitle { font-size: 1.06rem; color: var(--text-muted); max-width: 560px; line-height: 1.7; }
 
-    .tech-badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+    .tech-badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .pill-tag {
-      font-family: var(--font-mono); font-size: 0.78rem; padding: 5px 12px; border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--bg-card-border); color: #e5e7eb;
+      font-family: var(--font-mono); font-size: 0.76rem; padding: 5px 11px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); color: #d4d4d8;
       display: inline-flex; align-items: center; gap: 6px;
     }
 
-    .hero-actions { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
     .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-      color: #0b0f19 !important; font-weight: 700; font-size: 0.95rem; border-radius: 12px;
-      text-decoration: none; cursor: pointer; border: none; transition: all 0.25s ease;
-      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.35);
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
+      background: #fafafa;
+      color: #09090b !important; font-weight: 600; font-size: 0.92rem; border-radius: 10px;
+      text-decoration: none; cursor: pointer; border: 1px solid #fafafa; transition: all 0.2s ease;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5); }
+    .btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; transform: translateY(-1px); }
 
     .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--bg-card-border);
-      color: #fff; font-weight: 600; font-size: 0.95rem; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e4e4e7; font-weight: 500; font-size: 0.92rem; border-radius: 10px;
       text-decoration: none; cursor: pointer; transition: all 0.2s ease;
     }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
 
     /* 3D PROFILE CARD */
     .profile-3d-wrapper {
@@ -1096,34 +1087,35 @@
     .wp-stack-item-text p { font-size: 0.7rem; color: var(--text-muted); line-height: 1.3; }
 
     /* Sections */
-    section { padding: 70px 0; scroll-margin-top: 80px; }
-    .section-header { text-align: center; max-width: 720px; margin: 0 auto 48px auto; }
+    section { padding: 64px 0; scroll-margin-top: 80px; }
+    .section-header { text-align: left; max-width: 100%; margin: 0 0 36px 0; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .section-eyebrow {
-      font-family: var(--font-mono); font-size: 0.74rem; color: #38bdf8; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem; color: #a1a1aa; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .section-title {
-      font-family: var(--font-display); font-size: 2.15rem; font-weight: 700; color: #f8fafc;
+      font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: #fafafa;
       letter-spacing: -0.03em; line-height: 1.2;
     }
 
     /* Pillars */
-    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .pillar-card {
-      background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 20px;
-      padding: 28px; transition: transform 0.3s ease, border-color 0.3s ease;
+      background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 14px;
+      padding: 24px; transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .pillar-card:hover { transform: translateY(-5px); border-color: rgba(6, 182, 212, 0.4); }
+    .pillar-card:hover { border-color: rgba(255, 255, 255, 0.2); background: #141418; }
     .pillar-icon {
-      width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; margin-bottom: 16px; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25);
+      width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-family: var(--font-mono); font-weight: 700; color: #e4e4e7;
+      margin-bottom: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .pillar-card h3 { font-size: 1.18rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
-    .pillar-card p { font-size: 0.9rem; color: var(--text-muted); }
+    .pillar-card h3 { font-size: 1.08rem; font-weight: 600; color: #fafafa; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .pillar-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
 
     /* Skills */
-    .skills-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 35px; flex-wrap: wrap; }
+    .skills-tabs { display: flex; justify-content: flex-start; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
     .skill-tab-btn, .project-tab-btn {
       padding: 8px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--bg-card-border);
       color: var(--text-muted); border-radius: 9999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
@@ -1510,7 +1502,7 @@
         <!-- 3-Second Loading Bar Progress Monitor -->
         <div class="skeleton-timer-indicator">
           <div class="sk-timer-meta">
-            <span class="sk-timer-text">INITIALIZING ENGINEERING DOSSIER // 3.0s</span>
+            <span class="sk-timer-text">Loading portfolio...</span>
             <span class="sk-timer-pct" id="skeleton-progress-pct">0%</span>
           </div>
           <div class="sk-timer-track">
@@ -1556,68 +1548,68 @@
     <!-- Navigation Menu Items -->
     <ul class="sidebar-nav">
       <li>
-        <a href="#about" class="sidebar-link active" data-tooltip="About & 3D Card">
-          <span class="sidebar-link-icon">👤</span>
-          <span class="sidebar-link-label">About Profile</span>
+        <a href="#about" class="sidebar-link active" data-tooltip="About">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="sidebar-link-label">About</span>
         </a>
       </li>
       <li>
-        <a href="#profile-dossier" class="sidebar-link" data-tooltip="Profile Dossier">
-          <span class="sidebar-link-icon">📋</span>
-          <span class="sidebar-link-label">Profile Dossier</span>
+        <a href="#profile-dossier" class="sidebar-link" data-tooltip="Overview">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span class="sidebar-link-label">Overview</span>
         </a>
       </li>
       <li>
-        <a href="#pillars" class="sidebar-link" data-tooltip="Engineering Domains">
-          <span class="sidebar-link-icon">🌐</span>
-          <span class="sidebar-link-label">Capabilities</span>
+        <a href="#pillars" class="sidebar-link" data-tooltip="Focus Areas">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <span class="sidebar-link-label">Focus Areas</span>
         </a>
       </li>
       <li>
-        <a href="#skills" class="sidebar-link" data-tooltip="Tech Stack & Skills">
-          <span class="sidebar-link-icon">⚡</span>
-          <span class="sidebar-link-label">Tech Stack</span>
+        <a href="#skills" class="sidebar-link" data-tooltip="Skills & Tools">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <span class="sidebar-link-label">Skills & Tools</span>
         </a>
       </li>
       <li>
-        <a href="#projects" class="sidebar-link" data-tooltip="GitHub Projects">
-          <span class="sidebar-link-icon">💻</span>
-          <span class="sidebar-link-label">GitHub Projects</span>
+        <a href="#projects" class="sidebar-link" data-tooltip="Projects">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="sidebar-link-label">Projects</span>
         </a>
       </li>
       <li>
-        <a href="#experience" class="sidebar-link" data-tooltip="Career Journey">
-          <span class="sidebar-link-icon">💼</span>
+        <a href="#experience" class="sidebar-link" data-tooltip="Experience">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
           <span class="sidebar-link-label">Experience</span>
         </a>
       </li>
       <li>
-        <a href="#education" class="sidebar-link" data-tooltip="Education & Degrees">
-          <span class="sidebar-link-icon">🎓</span>
+        <a href="#education" class="sidebar-link" data-tooltip="Education">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
           <span class="sidebar-link-label">Education</span>
         </a>
       </li>
       <li>
-        <a href="#volunteering" class="sidebar-link" data-tooltip="Volunteering & Impact">
-          <span class="sidebar-link-icon">🤝</span>
+        <a href="#volunteering" class="sidebar-link" data-tooltip="Volunteering">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
           <span class="sidebar-link-label">Volunteering</span>
         </a>
       </li>
       <li>
-        <a href="#publications" class="sidebar-link" data-tooltip="Research Papers">
-          <span class="sidebar-link-icon">📚</span>
+        <a href="#publications" class="sidebar-link" data-tooltip="Publications">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <span class="sidebar-link-label">Publications</span>
         </a>
       </li>
       <li>
-        <a href="#certifications" class="sidebar-link" data-tooltip="Verified Certifications">
-          <span class="sidebar-link-icon">📜</span>
+        <a href="#certifications" class="sidebar-link" data-tooltip="Certifications">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
           <span class="sidebar-link-label">Certifications</span>
         </a>
       </li>
       <li>
-        <a href="#contact" class="sidebar-link" data-tooltip="Contact & Connect">
-          <span class="sidebar-link-icon">📬</span>
+        <a href="#contact" class="sidebar-link" data-tooltip="Contact">
+          <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
           <span class="sidebar-link-label">Contact</span>
         </a>
       </li>
@@ -1626,9 +1618,9 @@
     <!-- Sidebar Footer with Social Links -->
     <div class="sidebar-footer">
       <div class="sidebar-social-row">
-        <a href="https://github.com/maheswari-pinneti" target="_blank" class="sidebar-social-link" title="GitHub Profile">🐙</a>
-        <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" class="sidebar-social-link" title="LinkedIn Profile">💼</a>
-        <a href="mailto:pinnetimaheswari17@gmail.com" class="sidebar-social-link" title="Send Email">✉️</a>
+        <a href="https://github.com/maheswari-pinneti" target="_blank" class="sidebar-social-link" title="GitHub">GH</a>
+        <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" class="sidebar-social-link" title="LinkedIn">in</a>
+        <a href="mailto:pinnetimaheswari17@gmail.com" class="sidebar-social-link" title="Email">@</a>
       </div>
     </div>
 
@@ -1646,18 +1638,12 @@
         </a>
 
         <nav class="dashboard-breadcrumb" aria-label="Breadcrumb Trail">
-          <a href="#about" class="crumb-link" title="Dashboard Overview">
-            <span>🏠</span>
-            <span>Dashboard</span>
-          </a>
-          <span class="crumb-sep" aria-hidden="true">/</span>
-          <a href="#profile-dossier" class="crumb-link" title="Engineering Profile Dossier">
-            <span>Profile</span>
+          <a href="#about" class="crumb-link" title="Portfolio Home">
+            <span>Portfolio</span>
           </a>
           <span class="crumb-sep" aria-hidden="true">/</span>
           <span class="crumb-current">
             <span>Maheswari Pinneti</span>
-            <span class="crumb-vtag">Full Stack & AI</span>
           </span>
         </nav>
       </div>
@@ -1666,19 +1652,16 @@
       <div class="dashboard-header-right">
         <div class="status-badge" style="padding: 5px 12px; font-size: 0.76rem;">
           <span class="status-dot"></span>
-          <span>Open to Roles</span>
+          <span>Open to roles</span>
         </div>
-        <button id="header-flip-btn" class="header-action-btn" title="Flip 3D Profile Card">
-          <span>🔄</span>
-          <span class="header-btn-text">Flip 3D Card</span>
+        <button id="header-flip-btn" class="header-action-btn" title="Flip Profile Card">
+          <span class="header-btn-text">Flip Card</span>
         </button>
         <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="header-action-btn" title="GitHub Profile">
-          <span>🐙</span>
           <span class="header-btn-text">GitHub</span>
         </a>
         <a href="#contact" class="header-action-btn btn-header-cta">
-          <span>✉️</span>
-          <span>Get In Touch</span>
+          <span>Contact</span>
         </a>
       </div>
 
@@ -1687,14 +1670,14 @@
     <!-- Dynamic Time-of-Day Greeting Banner (Morning / Afternoon / Evening / Night) -->
     <div style="margin: 0 0 24px 0; display: flex; align-items: center;">
       <div class="dynamic-greeting-badge" id="dynamic-greeting-badge">
-        <span class="greeting-emoji" id="greeting-emoji">🌅</span>
+        <span class="greeting-emoji" id="greeting-emoji" style="display:none;"></span>
         <div class="greeting-content">
           <div class="greeting-title">
-            <span id="greeting-title">Good Evening!</span>
-            <span class="greeting-user-tag" id="greeting-user-tag">Welcome, Visitor</span>
+            <span id="greeting-title">Good Evening</span>
+            <span class="greeting-user-tag" id="greeting-user-tag">Bengaluru, IN</span>
           </div>
           <div class="greeting-subtitle" id="greeting-subtitle">
-            Thanks for exploring my portfolio tonight
+            Thanks for visiting my portfolio.
           </div>
         </div>
       </div>
@@ -1708,30 +1691,30 @@
           <span>Available for Frontend, Salesforce & Analytics Roles</span>
         </div>
         <h1 class="hero-title">
-          Engineering <br />
+          Building practical <br />
           <span class="gradient-text">Web, Salesforce, AI & BI</span><br />
-          Solutions.
+          software.
         </h1>
         <p class="hero-subtitle">
-          Multi-stack Developer & Analyst specializing in <strong>React.js</strong>, <strong>TypeScript</strong>, <strong>Salesforce (LWC/Apex)</strong>, <strong>Deep Learning (LSTM)</strong>, and <strong>Power BI Analytics</strong>.
+          I'm Maheswari Pinneti — a software developer & analyst in Bengaluru working with <strong>React</strong>, <strong>TypeScript</strong>, <strong>Salesforce (LWC/Apex)</strong>, <strong>Deep Learning</strong>, and <strong>Power BI</strong>.
         </p>
 
         <div class="tech-badges-row">
-          <span class="pill-tag">⚛️ React.js & TS</span>
-          <span class="pill-tag">⚡ Salesforce LWC/Apex</span>
-          <span class="pill-tag">🧠 AI/ML & LSTM</span>
-          <span class="pill-tag">📊 Power BI & DAX</span>
-          <span class="pill-tag">🌐 WordPress Pro</span>
-          <span class="pill-tag">🛡️ Dynamic RBAC</span>
+          <span class="pill-tag">React & TypeScript</span>
+          <span class="pill-tag">Salesforce LWC / Apex</span>
+          <span class="pill-tag">AI / ML & LSTM</span>
+          <span class="pill-tag">Power BI & DAX</span>
+          <span class="pill-tag">WordPress</span>
+          <span class="pill-tag">RBAC Systems</span>
         </div>
 
         <div class="hero-actions">
           <a href="#projects" class="btn-primary">
-            <span>Explore All GitHub Projects</span>
+            <span>View Projects</span>
             <span>→</span>
           </a>
-          <a href="https://github.com/maheswari-pinneti" target="_blank" class="btn-secondary">GitHub Profile ↗</a>
-          <button id="trigger-flip-btn" class="btn-secondary">🔄 Flip 3D Profile</button>
+          <a href="https://github.com/maheswari-pinneti" target="_blank" class="btn-secondary">GitHub ↗</a>
+          <button id="trigger-flip-btn" class="btn-secondary">Flip Profile Card</button>
         </div>
       </div>
 
@@ -1840,10 +1823,10 @@
     <!-- Dedicated Profile Bio & Dossier Section -->
     <section id="profile-dossier" style="padding: 40px 0 60px 0;">
       <div class="section-header">
-        <div class="section-eyebrow">Professional Profile</div>
-        <h2 class="section-title">Engineering Dossier & Background</h2>
-        <p style="color: var(--text-muted); margin-top: 8px;">
-          Multi-stack developer merging frontend precision with AI/ML predictive models and enterprise Power BI intelligence.
+        <div class="section-eyebrow">01 / Overview</div>
+        <h2 class="section-title">About & Background</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          A quick snapshot of my work across frontend engineering, Salesforce, machine learning, and Power BI.
         </p>
       </div>
 
@@ -2027,54 +2010,54 @@
     <!-- Core Capabilities Pillars -->
     <section id="pillars">
       <div class="section-header">
-        <div class="section-eyebrow">Engineering Domains</div>
-        <h2 class="section-title">What I Bring to the Table</h2>
+        <div class="section-eyebrow">02 / Focus Areas</div>
+        <h2 class="section-title">What I Work On</h2>
       </div>
 
       <div class="pillars-grid">
         <div class="pillar-card">
-          <div class="pillar-icon">⚛️</div>
+          <div class="pillar-icon">01</div>
           <h3>Frontend & React Architecture</h3>
           <p>Modular hierarchies, robust state caching with React Query, and scalable Redux Toolkit stores with Material UI.</p>
         </div>
 
         <div class="pillar-card">
-          <div class="pillar-icon">⚡</div>
+          <div class="pillar-icon">02</div>
           <h3>Salesforce & CRM Engineering</h3>
           <p>Custom Lightning Web Components (LWC), Apex triggers, SOQL optimization, and automated business workflows.</p>
         </div>
 
         <div class="pillar-card">
-          <div class="pillar-icon">🧠</div>
+          <div class="pillar-icon">03</div>
           <h3>AI / Machine Learning & Vision</h3>
           <p>LSTM models for deepfake video detection, convolutional nets for medical diagnostics, and GenAI chatbot agents.</p>
         </div>
 
         <div class="pillar-card">
-          <div class="pillar-icon">📊</div>
+          <div class="pillar-icon">04</div>
           <h3>Power BI & Business Analytics</h3>
           <p>Executive HR & Workforce intelligence dashboards with complex DAX measures, Star Schema modeling, and ETL pipelines.</p>
         </div>
 
         <div class="pillar-card">
-          <div class="pillar-icon">🌐</div>
+          <div class="pillar-icon">05</div>
           <h3>WordPress & Headless CMS</h3>
-          <p>Custom theme development, React-powered Gutenberg blocks, and decoupled REST APIs for lightning-fast delivery.</p>
+          <p>Custom theme development, React-powered Gutenberg blocks, and decoupled REST APIs for fast content delivery.</p>
         </div>
 
         <div class="pillar-card">
-          <div class="pillar-icon">🛡️</div>
+          <div class="pillar-icon">06</div>
           <h3>Role-Based Access Control (RBAC)</h3>
           <p>Multi-tier enterprise authentication and authorization systems (Admin, HR, Manager, Team Lead, Employee).</p>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Skills Matrix -->
+    <!-- Skills Matrix -->
     <section id="skills">
       <div class="section-header">
-        <div class="section-eyebrow">Technical Arsenal</div>
-        <h2 class="section-title">Interactive Skills Matrix</h2>
+        <div class="section-eyebrow">03 / Stack</div>
+        <h2 class="section-title">Skills & Tools</h2>
       </div>
 
       <div class="skills-tabs">
@@ -2095,21 +2078,21 @@
     <!-- Featured Projects Grid with Direct GitHub Links -->
     <section id="projects">
       <div class="section-header">
-        <div class="section-eyebrow">GitHub Codebase Showcase</div>
-        <h2 class="section-title">All Featured Projects & Repositories</h2>
-        <p style="color: var(--text-muted); margin-top: 8px;">
-          Live public repositories on <a href="https://github.com/maheswari-pinneti" target="_blank" style="color:var(--accent-cyan); font-weight:600;">github.com/maheswari-pinneti</a>
+        <div class="section-eyebrow">04 / Repositories</div>
+        <h2 class="section-title">Selected Projects</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Public repositories on <a href="https://github.com/maheswari-pinneti" target="_blank" style="color: #fafafa; text-decoration: underline; text-underline-offset: 3px;">github.com/maheswari-pinneti</a>
         </p>
       </div>
 
       <!-- Project Category Filter Tabs -->
-      <div class="skills-tabs" id="project-filter-tabs" style="margin-bottom: 30px;">
-        <button class="project-tab-btn active" data-filter="all">All Projects (14)</button>
-        <button class="project-tab-btn" data-filter="powerbi">📊 Power BI & Analytics</button>
-        <button class="project-tab-btn" data-filter="aiml">🧠 AI / ML & Vision</button>
-        <button class="project-tab-btn" data-filter="salesforce">⚡ Salesforce & CRM</button>
-        <button class="project-tab-btn" data-filter="frontend">⚛️ Frontend & React</button>
-        <button class="project-tab-btn" data-filter="wordpress">🌐 WordPress & Full Stack</button>
+      <div class="skills-tabs" id="project-filter-tabs" style="margin-bottom: 28px;">
+        <button class="project-tab-btn active" data-filter="all">All (14)</button>
+        <button class="project-tab-btn" data-filter="powerbi">Power BI & Analytics</button>
+        <button class="project-tab-btn" data-filter="aiml">AI / ML & Vision</button>
+        <button class="project-tab-btn" data-filter="salesforce">Salesforce & CRM</button>
+        <button class="project-tab-btn" data-filter="frontend">Frontend & React</button>
+        <button class="project-tab-btn" data-filter="wordpress">WordPress & Full Stack</button>
       </div>
 
       <div class="projects-grid" id="projects-grid">
@@ -2120,8 +2103,8 @@
     <!-- Experience Timeline -->
     <section id="experience">
       <div class="section-header">
-        <div class="section-eyebrow">Career Journey</div>
-        <h2 class="section-title">Professional Experience</h2>
+        <div class="section-eyebrow">05 / Work History</div>
+        <h2 class="section-title">Experience</h2>
       </div>
 
       <div class="timeline-container">
@@ -2578,19 +2561,19 @@
     <!-- Contact & Footer -->
     <footer id="contact">
       <div class="contact-card">
-        <h2>Let's Build Something Exceptional</h2>
-        <p style="color: var(--text-muted); font-size: 1rem; max-width: 540px; margin: 0 auto;">
-          Open to Frontend Development, Salesforce, AI/ML, and Power BI Analytics opportunities.
+        <h2>Get in touch</h2>
+        <p style="color: var(--text-muted); font-size: 0.98rem; max-width: 520px; margin: 0 auto;">
+          Open to Frontend Development, Salesforce, AI/ML, and Power BI Analytics roles.
         </p>
         <div class="contact-links">
-          <a href="mailto:pinnetimaheswari17@gmail.com" class="btn-primary">✉️ Email Me</a>
-          <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" class="btn-secondary">LinkedIn</a>
-          <a href="https://github.com/maheswari-pinneti" target="_blank" class="btn-secondary">GitHub</a>
+          <a href="mailto:pinnetimaheswari17@gmail.com" class="btn-primary">Email Me</a>
+          <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+          <a href="https://github.com/maheswari-pinneti" target="_blank" class="btn-secondary">GitHub ↗</a>
         </div>
       </div>
 
-      <p style="color: var(--text-dim); font-size: 0.85rem;">
-        © 2026 Maheswari Pinneti. React 18 • TypeScript • Salesforce • AI/ML • Power BI • WordPress.
+      <p style="color: var(--text-dim); font-size: 0.84rem;">
+        © 2026 Maheswari Pinneti · Bengaluru, India
       </p>
     </footer>
 
@@ -3267,32 +3250,27 @@
     // -------------------------------------------------------------
     function updateTimeGreeting() {
       const hour = new Date().getHours();
-      const emojiEl = document.getElementById('greeting-emoji');
       const titleEl = document.getElementById('greeting-title');
       const subEl = document.getElementById('greeting-subtitle');
       const tagEl = document.getElementById('greeting-user-tag');
       if (!titleEl) return;
 
       if (hour >= 5 && hour < 12) {
-        if (emojiEl) emojiEl.textContent = '🌅';
-        titleEl.textContent = 'Good Morning!';
-        if (tagEl) tagEl.textContent = 'Welcome, Visitor';
-        if (subEl) subEl.textContent = 'Have an inspiring and productive day ahead';
+        titleEl.textContent = 'Good morning';
+        if (tagEl) tagEl.textContent = 'Bengaluru, IN';
+        if (subEl) subEl.textContent = 'Thanks for stopping by — have a great day ahead.';
       } else if (hour >= 12 && hour < 17) {
-        if (emojiEl) emojiEl.textContent = '☀️';
-        titleEl.textContent = 'Good Afternoon!';
-        if (tagEl) tagEl.textContent = 'Welcome, Explorer';
-        if (subEl) subEl.textContent = 'Welcome to my engineering portfolio';
+        titleEl.textContent = 'Good afternoon';
+        if (tagEl) tagEl.textContent = 'Bengaluru, IN';
+        if (subEl) subEl.textContent = 'Welcome to my portfolio.';
       } else if (hour >= 17 && hour < 22) {
-        if (emojiEl) emojiEl.textContent = '🌇';
-        titleEl.textContent = 'Good Evening!';
-        if (tagEl) tagEl.textContent = 'Welcome, Colleague';
-        if (subEl) subEl.textContent = 'Thanks for visiting my portfolio tonight';
+        titleEl.textContent = 'Good evening';
+        if (tagEl) tagEl.textContent = 'Bengaluru, IN';
+        if (subEl) subEl.textContent = 'Thanks for visiting my portfolio tonight.';
       } else {
-        if (emojiEl) emojiEl.textContent = '🌙';
-        titleEl.textContent = 'Good Night!';
-        if (tagEl) tagEl.textContent = 'Night Owl Mode';
-        if (subEl) subEl.textContent = 'Burning the midnight oil? Welcome!';
+        titleEl.textContent = 'Good night';
+        if (tagEl) tagEl.textContent = 'Late Night';
+        if (subEl) subEl.textContent = 'Working late? Thanks for dropping by.';
       }
     }
 
