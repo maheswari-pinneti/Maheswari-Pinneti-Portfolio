@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "maheswari/interactive-3d-profile",
+  "version": "1.0.0",
+  "title": "3D Developer Profile (React)",
+  "category": "widgets",
+  "icon": "id-alt",
+  "description": "Interactive 3D Profile Card and Developer Portfolio built with React and TypeScript.",
+  "keywords": ["portfolio", "profile", "3d", "react", "developer"],
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "textdomain": "maheswari-3d-portfolio"
+}
