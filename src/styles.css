@@ -2016,3 +2016,60 @@ footer {
     display: none;
   }
 }
+
+/* Developer Workspace Dashboard */
+.dev-dashboard-section { padding: 48px 0 64px 0; }
+.dev-dash-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.dev-dash-intro { color: var(--text-muted); font-size: 0.94rem; margin-top: 6px; max-width: 620px; }
+.dev-dash-date-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+.dev-dash-role-tag { color: #fafafa; font-weight: 600; }
+.dev-overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.dev-overview-card { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 12px; padding: 18px 20px; transition: border-color 0.2s ease; }
+.dev-overview-card:hover { border-color: rgba(255, 255, 255, 0.18); }
+.dev-ov-label { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 10px; }
+.dev-ov-value { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: #fafafa; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dev-ov-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+.dev-workspace-grid { display: grid; grid-template-columns: 1.3fr 0.95fr; gap: 20px; align-items: start; }
+.dev-workspace-col { display: flex; flex-direction: column; gap: 20px; }
+.dev-widget { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 14px; padding: 22px; }
+.dev-widget-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.dev-widget-title { display: flex; align-items: center; gap: 8px; color: #fafafa; }
+.dev-widget-title h3 { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; }
+.dev-widget-link { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); text-decoration: none; }
+.dev-widget-link:hover { color: #fafafa; }
+.dev-featured-list { display: flex; flex-direction: column; gap: 14px; }
+.dev-featured-item { padding: 14px 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; transition: border-color 0.2s ease, background 0.2s ease; }
+.dev-featured-item:hover { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); }
+.dev-featured-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.dev-featured-name { font-weight: 600; font-size: 0.94rem; color: #fafafa; }
+.dev-status-chip { font-family: var(--font-mono); font-size: 0.68rem; color: #34d399; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.22); padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+.dev-featured-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
+.dev-featured-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.dev-featured-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.dev-mini-tag { font-family: var(--font-mono); font-size: 0.7rem; color: #d4d4d8; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); padding: 2px 8px; border-radius: 5px; }
+.dev-repo-link { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-cyan); text-decoration: none; font-weight: 600; }
+.dev-repo-link:hover { text-decoration: underline; }
+.dev-stack-groups { display: flex; flex-direction: column; gap: 12px; }
+.dev-stack-row { display: flex; flex-direction: column; gap: 6px; }
+.dev-stack-cat { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+.dev-stack-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.dev-avail-dot-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; color: #34d399; font-family: var(--font-mono); }
+.dev-profile-name { font-size: 1.12rem; font-weight: 700; color: #fafafa; }
+.dev-profile-role { font-size: 0.85rem; color: var(--accent-cyan); margin-top: 2px; }
+.dev-profile-loc { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--text-dim); margin-top: 6px; }
+.dev-profile-interests { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin: 12px 0 14px 0; }
+.dev-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dev-sm-btn { padding: 7px 12px !important; font-size: 0.8rem !important; border-radius: 8px !important; }
+.dev-gh-stats { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dev-gh-num { font-family: var(--font-mono); font-size: 1rem; font-weight: 700; color: #fafafa; }
+.dev-gh-lbl { font-size: 0.72rem; color: var(--text-dim); }
+.dev-mini-timeline { display: flex; flex-direction: column; gap: 12px; }
+.dev-mini-tl-row { padding-left: 12px; border-left: 2px solid rgba(255, 255, 255, 0.12); }
+.dev-mini-tl-period { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); }
+.dev-mini-tl-role { font-size: 0.86rem; font-weight: 600; color: #fafafa; }
+.dev-mini-tl-org { font-size: 0.78rem; color: var(--text-muted); }
+.dev-quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.dev-ql-item { padding: 6px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 7px; color: #e4e4e7; font-family: var(--font-mono); font-size: 0.76rem; text-decoration: none; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+.dev-ql-item:hover { border-color: rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; }
+@media (max-width: 1100px) { .dev-overview-grid { grid-template-columns: repeat(2, 1fr); } .dev-workspace-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .dev-overview-grid { grid-template-columns: 1fr; } }

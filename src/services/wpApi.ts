@@ -1,12 +1,4 @@
-import {
-  SkillItem,
-  ProjectItem,
-  WordPressProfilePayload,
-  EducationItem,
-  VolunteerExperience,
-  PublicationItem,
-  CertificationItem
-} from '../types/portfolio';
+import { WordPressProfilePayload } from '../types/portfolio';
 
 declare global {
   interface Window {

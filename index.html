@@ -1630,6 +1630,63 @@
       }
       section { padding: 20px 0 !important; }
     }
+
+    /* Developer Workspace Dashboard */
+    .dev-dashboard-section { padding: 48px 0 64px 0; }
+    .dev-dash-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .dev-dash-intro { color: var(--text-muted); font-size: 0.94rem; margin-top: 6px; max-width: 620px; }
+    .dev-dash-date-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+    .dev-dash-role-tag { color: #fafafa; font-weight: 600; }
+    .dev-overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+    .dev-overview-card { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 12px; padding: 18px 20px; transition: border-color 0.2s ease; }
+    .dev-overview-card:hover { border-color: rgba(255, 255, 255, 0.18); }
+    .dev-ov-label { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 10px; }
+    .dev-ov-value { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: #fafafa; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .dev-ov-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+    .dev-workspace-grid { display: grid; grid-template-columns: 1.3fr 0.95fr; gap: 20px; align-items: start; }
+    .dev-workspace-col { display: flex; flex-direction: column; gap: 20px; }
+    .dev-widget { background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 14px; padding: 22px; }
+    .dev-widget-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .dev-widget-title { display: flex; align-items: center; gap: 8px; color: #fafafa; }
+    .dev-widget-title h3 { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; }
+    .dev-widget-link { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); text-decoration: none; }
+    .dev-widget-link:hover { color: #fafafa; }
+    .dev-featured-list { display: flex; flex-direction: column; gap: 14px; }
+    .dev-featured-item { padding: 14px 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; transition: border-color 0.2s ease, background 0.2s ease; }
+    .dev-featured-item:hover { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); }
+    .dev-featured-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .dev-featured-name { font-weight: 600; font-size: 0.94rem; color: #fafafa; }
+    .dev-status-chip { font-family: var(--font-mono); font-size: 0.68rem; color: #34d399; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.22); padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+    .dev-featured-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
+    .dev-featured-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .dev-featured-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .dev-mini-tag { font-family: var(--font-mono); font-size: 0.7rem; color: #d4d4d8; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); padding: 2px 8px; border-radius: 5px; }
+    .dev-repo-link { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-cyan); text-decoration: none; font-weight: 600; }
+    .dev-repo-link:hover { text-decoration: underline; }
+    .dev-stack-groups { display: flex; flex-direction: column; gap: 12px; }
+    .dev-stack-row { display: flex; flex-direction: column; gap: 6px; }
+    .dev-stack-cat { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+    .dev-stack-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dev-avail-dot-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; color: #34d399; font-family: var(--font-mono); }
+    .dev-profile-name { font-size: 1.12rem; font-weight: 700; color: #fafafa; }
+    .dev-profile-role { font-size: 0.85rem; color: var(--accent-cyan); margin-top: 2px; }
+    .dev-profile-loc { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--text-dim); margin-top: 6px; }
+    .dev-profile-interests { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin: 12px 0 14px 0; }
+    .dev-profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dev-sm-btn { padding: 7px 12px !important; font-size: 0.8rem !important; border-radius: 8px !important; }
+    .dev-gh-stats { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .dev-gh-num { font-family: var(--font-mono); font-size: 1rem; font-weight: 700; color: #fafafa; }
+    .dev-gh-lbl { font-size: 0.72rem; color: var(--text-dim); }
+    .dev-mini-timeline { display: flex; flex-direction: column; gap: 12px; }
+    .dev-mini-tl-row { padding-left: 12px; border-left: 2px solid rgba(255, 255, 255, 0.12); }
+    .dev-mini-tl-period { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); }
+    .dev-mini-tl-role { font-size: 0.86rem; font-weight: 600; color: #fafafa; }
+    .dev-mini-tl-org { font-size: 0.78rem; color: var(--text-muted); }
+    .dev-quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dev-ql-item { padding: 6px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 7px; color: #e4e4e7; font-family: var(--font-mono); font-size: 0.76rem; text-decoration: none; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+    .dev-ql-item:hover { border-color: rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; }
+    @media (max-width: 1100px) { .dev-overview-grid { grid-template-columns: repeat(2, 1fr); } .dev-workspace-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .dev-overview-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="sidebar-expanded">
@@ -2054,187 +2111,304 @@
       </div>
     </section>
 
-    <!-- Dedicated Profile Bio & Dossier Section -->
-    <section id="profile-dossier" style="padding: 40px 0 60px 0;">
-      <div class="section-header">
-        <div class="section-eyebrow">01 / Overview</div>
-        <h2 class="section-title">About & Background</h2>
-        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
-          A quick snapshot of my work across frontend engineering, Salesforce, machine learning, and Power BI.
-        </p>
+    <!-- Developer Workspace Dashboard -->
+    <section id="profile-dossier" class="dev-dashboard-section" aria-label="Developer Workspace Dashboard">
+      <!-- Dashboard Header -->
+      <div class="dev-dash-header">
+        <div>
+          <div class="section-eyebrow">01 / Developer Workspace</div>
+          <h2 class="section-title">Frontend Developer Dashboard</h2>
+          <p class="dev-dash-intro">
+            Personal engineering workspace summarizing active projects, core frontend stack, work timeline, and verified GitHub profile.
+          </p>
+        </div>
+        <div class="dev-dash-date-pill">
+          <span id="dash-current-date">Nov 2026</span>
+          <span>·</span>
+          <span class="dev-dash-role-tag">Frontend Developer</span>
+        </div>
       </div>
 
-      <!-- Bento SimpleKPI Dashboard Grid -->
-      <div class="bento-kpi-grid">
-        
-        <!-- Bento Card 1: Flagship Repositories (Span 6) -->
-        <div class="bento-card bento-col-6">
-          <div>
-            <div class="kpi-header">
-              <span class="kpi-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-                <span>Open Source Codebase</span>
-              </span>
-              <span class="kpi-delta-badge delta-cyan">
-                <span>100% Public</span>
-              </span>
-            </div>
-            <div class="kpi-body">
-              <div class="kpi-value" style="color: #fafafa;">14+</div>
-              <div style="font-size: 0.82rem; color: var(--text-dim); text-align: right;">
-                Public GitHub Repositories
-              </div>
-            </div>
+      <!-- Overview Cards -->
+      <div class="dev-overview-grid">
+        <div class="dev-overview-card">
+          <div class="dev-ov-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><path d="M18 19c-2.8 0-5-2.2-5-5v8"/><circle cx="20" cy="19" r="2"/></svg>
+            <span>Featured Projects</span>
           </div>
-          <div class="kpi-footer">
-            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
-              <span class="pill-tag" style="font-size: 0.72rem; padding: 3px 8px;">Power BI (2)</span>
-              <span class="pill-tag" style="font-size: 0.72rem; padding: 3px 8px;">AI/ML & CV (4)</span>
-              <span class="pill-tag" style="font-size: 0.72rem; padding: 3px 8px;">Salesforce CRM (1)</span>
-              <span class="pill-tag" style="font-size: 0.72rem; padding: 3px 8px;">React.js (5)</span>
-            </div>
-          </div>
+          <div class="dev-ov-value">14</div>
+          <div class="dev-ov-sub">Public repositories & builds</div>
         </div>
 
-        <!-- Bento Card 2: AI Forensics Research (Span 6) -->
-        <div class="bento-card bento-col-6">
-          <div>
-            <div class="kpi-header">
-              <span class="kpi-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-                <span>AI Neural Forensics</span>
-              </span>
-              <span class="kpi-delta-badge delta-green">
-                <span>IARJSET Published</span>
-              </span>
-            </div>
-            <div class="kpi-body">
-              <div class="kpi-value" style="color: #34d399;">99.9%</div>
-              <div style="font-size: 0.82rem; color: var(--text-dim); text-align: right;">
-                Deepfake LSTM Accuracy
-              </div>
-            </div>
+        <div class="dev-overview-card">
+          <div class="dev-ov-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Technologies Used</span>
           </div>
-          <div class="kpi-footer">
-            <p style="margin: 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.5;">
-              Published peer-reviewed research in IARJSET capturing temporal video sequence artifacts to detect facial forgery.
-            </p>
-          </div>
+          <div class="dev-ov-value">26</div>
+          <div class="dev-ov-sub">React, TS, LWC, Power BI & AI</div>
         </div>
 
-        <!-- Bento Card 3: Enterprise Certifications (Span 4) -->
-        <div class="bento-card bento-col-4">
-          <div>
-            <div class="kpi-header">
-              <span class="kpi-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
-                <span>Industry Certs</span>
-              </span>
-              <span class="kpi-delta-badge delta-purple">
-                <span>22+ Verified</span>
-              </span>
-            </div>
-            <div class="kpi-body">
-              <div class="kpi-value" style="color: #fafafa;">22+</div>
-            </div>
+        <div class="dev-overview-card">
+          <div class="dev-ov-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+            <span>Professional Experience</span>
           </div>
-          <div class="kpi-footer">
-            <span style="color: var(--text-muted); font-size: 0.78rem;">
-              Salesforce Agentforce • Copado AI • Oracle OCI • Databricks GenAI
-            </span>
-          </div>
+          <div class="dev-ov-value">3</div>
+          <div class="dev-ov-sub">Stackly · Trishana · Programmers.io</div>
         </div>
 
-        <!-- Bento Card 4: Academic Foundation (Span 4) -->
-        <div class="bento-card bento-col-4">
-          <div>
-            <div class="kpi-header">
-              <span class="kpi-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
-                <span>B.Tech CSE</span>
-              </span>
-              <span class="kpi-delta-badge delta-amber">
-                <span>First Class</span>
-              </span>
-            </div>
-            <div class="kpi-body">
-              <div class="kpi-value" style="color: #fafafa;">7.29</div>
-              <div style="font-size: 0.8rem; color: var(--text-dim); text-align: right;">
-                CGPA (ANU, 2024)
-              </div>
-            </div>
+        <div class="dev-overview-card">
+          <div class="dev-ov-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub Repositories</span>
           </div>
-          <div class="kpi-footer">
-            <span style="color: var(--text-muted); font-size: 0.78rem;">
-              Acharya Nagarjuna University • 2 Yrs NSS Leadership
-            </span>
-          </div>
+          <div class="dev-ov-value" id="dash-gh-repos-ov">14+</div>
+          <div class="dev-ov-sub" id="dash-gh-sub">github.com/maheswari-pinneti</div>
         </div>
-
-        <!-- Bento Card 5: Automation Impact (Span 4) -->
-        <div class="bento-card bento-col-4">
-          <div>
-            <div class="kpi-header">
-              <span class="kpi-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-                <span>Automation Gains</span>
-              </span>
-              <span class="kpi-delta-badge delta-cyan">
-                <span>+25% Speed</span>
-              </span>
-            </div>
-            <div class="kpi-body">
-              <div class="kpi-value" style="color: #fafafa;">25%</div>
-              <div style="font-size: 0.8rem; color: var(--text-dim); text-align: right;">
-                Process Efficiency
-              </div>
-            </div>
-          </div>
-          <div class="kpi-footer">
-            <span style="color: var(--text-muted); font-size: 0.78rem;">
-              Automated CRM workflows & Power BI scheduled executive tracking
-            </span>
-          </div>
-        </div>
-
       </div>
 
-      <!-- Narrative Bio Card -->
-      <div style="background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 16px; padding: 32px; margin-bottom: 24px;">
-        <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 280px;">
-            <h3 style="font-size: 1.35rem; color: #fafafa; font-weight: 600; margin-bottom: 12px;">
-              Maheswari Pinneti — Frontend, Salesforce, AI & BI
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px;">
-              I am a multi-domain developer based in Bengaluru, Karnataka, India, specializing in building modern web applications with <strong>React.js and TypeScript</strong>, designing custom <strong>Salesforce Lightning Web Components (LWC) and Apex</strong> architectures, training predictive <strong>Deep Learning & AI models (LSTM, CNN)</strong>, and constructing executive <strong>Power BI analytics dashboards</strong> with advanced DAX modeling.
-            </p>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 14px;">
-              During my intentional career transition (Apr 2024 – Apr 2025), I dedicated over 12 months to rigorous technical upskilling, building production-grade projects, mastering state management, and integrating Hugging Face AI models into scalable web interfaces. I believe nonlinear journeys bring resilience, fresh perspectives, and deep purpose to problem-solving.
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;">
-              <span class="pill-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Bengaluru, India</span>
-              <span class="pill-tag copyable-pill" onclick="copyEmailToClipboard(event)" title="Click to copy email address"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> pinnetimaheswari17@gmail.com</span>
-              <span class="pill-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +91 9704979858</span>
-              <span class="pill-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg> 9+ Months BI & Salesforce</span>
-              <span class="pill-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 2 Yrs NSS Leadership</span>
+      <!-- Main 2-Column Asymmetric Workspace Grid -->
+      <div class="dev-workspace-grid">
+        <!-- Left Column: Featured Projects + Tech Stack -->
+        <div class="dev-workspace-col">
+          <div class="dev-widget">
+            <div class="dev-widget-header">
+              <div class="dev-widget-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+                <h3>Featured Projects</h3>
+              </div>
+              <a href="#projects" class="dev-widget-link">All 14 projects →</a>
+            </div>
+            <div class="dev-featured-list" id="dash-featured-projects">
+              <div class="dev-featured-item">
+                <div class="dev-featured-top">
+                  <span class="dev-featured-name">Dynamic Role-Based Access Control (RBAC) System</span>
+                  <span class="dev-status-chip">Public Repo</span>
+                </div>
+                <p class="dev-featured-desc">Granular RBAC engine managing permissions across Admin, HR, Manager, Team Lead, and Employee tiers.</p>
+                <div class="dev-featured-footer">
+                  <div class="dev-featured-tags">
+                    <span class="dev-mini-tag">React.js</span>
+                    <span class="dev-mini-tag">TypeScript</span>
+                    <span class="dev-mini-tag">RBAC</span>
+                  </div>
+                  <a href="https://github.com/maheswari-pinneti/dynamic-rbac-system" target="_blank" rel="noreferrer" class="dev-repo-link">GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="dev-featured-item">
+                <div class="dev-featured-top">
+                  <span class="dev-featured-name">HR Analytics Dashboard</span>
+                  <span class="dev-status-chip">Public Repo</span>
+                </div>
+                <p class="dev-featured-desc">Power BI dashboard analyzing employee attrition, demographics, salary trends, and retention KPIs.</p>
+                <div class="dev-featured-footer">
+                  <div class="dev-featured-tags">
+                    <span class="dev-mini-tag">Power BI</span>
+                    <span class="dev-mini-tag">DAX</span>
+                    <span class="dev-mini-tag">Star Schema</span>
+                  </div>
+                  <a href="https://github.com/maheswari-pinneti/HR-Dashboard-Analytics" target="_blank" rel="noreferrer" class="dev-repo-link">GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="dev-featured-item">
+                <div class="dev-featured-top">
+                  <span class="dev-featured-name">DeepFake Face Detection using LSTM</span>
+                  <span class="dev-status-chip">IARJSET Published</span>
+                </div>
+                <p class="dev-featured-desc">Recurrent LSTM network and OpenCV pipeline detecting synthetic facial manipulation across video frames.</p>
+                <div class="dev-featured-footer">
+                  <div class="dev-featured-tags">
+                    <span class="dev-mini-tag">Python</span>
+                    <span class="dev-mini-tag">LSTM</span>
+                    <span class="dev-mini-tag">OpenCV</span>
+                  </div>
+                  <a href="https://github.com/maheswari-pinneti/DeepFake-Face-Detection-using-LSTM" target="_blank" rel="noreferrer" class="dev-repo-link">GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="dev-featured-item">
+                <div class="dev-featured-top">
+                  <span class="dev-featured-name">Maheswari Pinneti Portfolio & WordPress System</span>
+                  <span class="dev-status-chip">Active</span>
+                </div>
+                <p class="dev-featured-desc">React 18 + TypeScript portfolio with Foldy glass fold card, WordPress block plugin, and REST API.</p>
+                <div class="dev-featured-footer">
+                  <div class="dev-featured-tags">
+                    <span class="dev-mini-tag">React 18</span>
+                    <span class="dev-mini-tag">TypeScript</span>
+                    <span class="dev-mini-tag">WordPress</span>
+                  </div>
+                  <a href="https://github.com/maheswari-pinneti/Maheswari-Pinneti-Portfolio" target="_blank" rel="noreferrer" class="dev-repo-link">GitHub ↗</a>
+                </div>
+              </div>
             </div>
           </div>
-          <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 22px; width: 100%; max-width: 320px;">
-            <h4 style="font-size: 0.95rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em;">Quick Profile Factsheet</h4>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-muted);">
-              <li><strong>Degree:</strong> B.Tech in CSE (ANU, 2024)</li>
-              <li><strong>Current Role:</strong> Frontend & Web Dev at Stackly</li>
-              <li><strong>Key Cert:</strong> Salesforce Certified Agentforce</li>
-              <li><strong>Key Cert:</strong> Copado AI Certified</li>
-              <li><strong>Publications:</strong> 2 in IARJSET (99.9% Deepfake LSTM)</li>
-              <li><strong>Volunteering:</strong> NSS Volunteer (2022 – 2023)</li>
-              <li><strong>GitHub Profile:</strong> github.com/maheswari-pinneti</li>
-            </ul>
-            <div style="margin-top: 16px;">
-              <a href="https://github.com/maheswari-pinneti" target="_blank" class="btn-primary" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 8px 14px;">
-                <span>Visit GitHub Profile</span> <span>↗</span>
+
+          <div class="dev-widget">
+            <div class="dev-widget-header">
+              <div class="dev-widget-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <h3>Technology Stack</h3>
+              </div>
+              <a href="#skills" class="dev-widget-link">Full matrix →</a>
+            </div>
+            <div class="dev-stack-groups">
+              <div class="dev-stack-row">
+                <span class="dev-stack-cat">Frontend</span>
+                <div class="dev-stack-items">
+                  <span class="dev-mini-tag">React.js</span>
+                  <span class="dev-mini-tag">TypeScript</span>
+                  <span class="dev-mini-tag">JavaScript (ES6+)</span>
+                  <span class="dev-mini-tag">HTML5 / CSS3</span>
+                </div>
+              </div>
+              <div class="dev-stack-row">
+                <span class="dev-stack-cat">State Management</span>
+                <div class="dev-stack-items">
+                  <span class="dev-mini-tag">Redux Toolkit</span>
+                  <span class="dev-mini-tag">React Query</span>
+                  <span class="dev-mini-tag">Context API</span>
+                </div>
+              </div>
+              <div class="dev-stack-row">
+                <span class="dev-stack-cat">UI Libraries</span>
+                <div class="dev-stack-items">
+                  <span class="dev-mini-tag">Material UI (MUI)</span>
+                  <span class="dev-mini-tag">Recharts</span>
+                  <span class="dev-mini-tag">Tailwind CSS</span>
+                </div>
+              </div>
+              <div class="dev-stack-row">
+                <span class="dev-stack-cat">Tools</span>
+                <div class="dev-stack-items">
+                  <span class="dev-mini-tag">Vite</span>
+                  <span class="dev-mini-tag">Git & GitHub</span>
+                  <span class="dev-mini-tag">Playwright</span>
+                  <span class="dev-mini-tag">Vitest</span>
+                </div>
+              </div>
+              <div class="dev-stack-row">
+                <span class="dev-stack-cat">Backend / API & Platforms</span>
+                <div class="dev-stack-items">
+                  <span class="dev-mini-tag">REST APIs</span>
+                  <span class="dev-mini-tag">Node.js / SQLite</span>
+                  <span class="dev-mini-tag">Salesforce LWC</span>
+                  <span class="dev-mini-tag">Power BI / WordPress</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Developer Profile + GitHub + Career Timeline + Quick Links -->
+        <div class="dev-workspace-col">
+          <div class="dev-widget">
+            <div class="dev-widget-header">
+              <div class="dev-widget-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <h3>Developer Profile</h3>
+              </div>
+              <span class="dev-avail-dot-wrap">
+                <span class="status-dot"></span>
+                <span>Available</span>
+              </span>
+            </div>
+            <div>
+              <div class="dev-profile-name">Maheswari Pinneti</div>
+              <div class="dev-profile-role">Frontend Developer · React & TypeScript</div>
+              <div class="dev-profile-loc">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Bengaluru, Karnataka, India</span>
+              </div>
+              <p class="dev-profile-interests">
+                Focused on modular React architecture, RBAC enterprise dashboards, Salesforce LWC interfaces, and Power BI reporting.
+              </p>
+              <div class="dev-profile-actions">
+                <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-secondary dev-sm-btn">GitHub</a>
+                <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-secondary dev-sm-btn">LinkedIn</a>
+                <button type="button" onclick="window.print()" class="btn-primary dev-sm-btn">Resume PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dev-widget">
+            <div class="dev-widget-header">
+              <div class="dev-widget-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <h3>GitHub Profile</h3>
+              </div>
+              <span class="dev-mini-tag" id="dash-gh-badge">Profile</span>
+            </div>
+            <div>
+              <div class="dev-gh-stats">
+                <div>
+                  <div class="dev-gh-num" id="dash-gh-repos">14+</div>
+                  <div class="dev-gh-lbl">Public Repos</div>
+                </div>
+                <div id="dash-gh-followers-wrap" style="display:none;">
+                  <div class="dev-gh-num" id="dash-gh-followers">0</div>
+                  <div class="dev-gh-lbl">Followers</div>
+                </div>
+                <div>
+                  <div class="dev-gh-num">@maheswari-pinneti</div>
+                  <div class="dev-gh-lbl">Handle</div>
+                </div>
+              </div>
+              <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="btn-github" style="margin-top: 12px;">
+                <span>Open GitHub Profile</span>
+                <span>↗</span>
               </a>
+            </div>
+          </div>
+
+          <div class="dev-widget">
+            <div class="dev-widget-header">
+              <div class="dev-widget-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                <h3>Career Timeline</h3>
+              </div>
+              <a href="#experience" class="dev-widget-link">Details →</a>
+            </div>
+            <div class="dev-mini-timeline">
+              <div class="dev-mini-tl-row">
+                <div class="dev-mini-tl-period">Jul 2026 – Present</div>
+                <div class="dev-mini-tl-role">Frontend & Web Developer</div>
+                <div class="dev-mini-tl-org">Stackly</div>
+              </div>
+              <div class="dev-mini-tl-row">
+                <div class="dev-mini-tl-period">Nov 2025 – Jul 2026</div>
+                <div class="dev-mini-tl-role">Power BI & Salesforce Developer</div>
+                <div class="dev-mini-tl-org">Trishana Technologies</div>
+              </div>
+              <div class="dev-mini-tl-row">
+                <div class="dev-mini-tl-period">Sep 2024 – Nov 2024</div>
+                <div class="dev-mini-tl-role">Data Analyst</div>
+                <div class="dev-mini-tl-org">Programmers.io</div>
+              </div>
+              <div class="dev-mini-tl-row">
+                <div class="dev-mini-tl-period">Aug 2020 – Apr 2024</div>
+                <div class="dev-mini-tl-role">B.Tech — Computer Science (7.29)</div>
+                <div class="dev-mini-tl-org">Acharya Nagarjuna University</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dev-widget">
+            <div class="dev-widget-header">
+              <div class="dev-widget-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                <h3>Quick Links</h3>
+              </div>
+            </div>
+            <div class="dev-quick-links">
+              <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" class="dev-ql-item">GitHub ↗</a>
+              <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" class="dev-ql-item">LinkedIn ↗</a>
+              <button type="button" onclick="window.print()" class="dev-ql-item">Resume ↓</button>
+              <button type="button" onclick="copyEmailToClipboard(event)" class="dev-ql-item">Copy Email</button>
+              <a href="#projects" class="dev-ql-item">Projects →</a>
             </div>
           </div>
         </div>
@@ -3785,6 +3959,39 @@
     }
 
     updateTimeGreeting();
+
+    // -------------------------------------------------------------
+    // 8. Developer Dashboard Date & Genuine GitHub API Sync
+    // -------------------------------------------------------------
+    (function initDeveloperDashboard() {
+      const dateEl = document.getElementById('dash-current-date');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('en-US', {
+          weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+        });
+      }
+      fetch('https://api.github.com/users/maheswari-pinneti')
+        .then(res => res.ok ? res.json() : Promise.reject())
+        .then(data => {
+          if (typeof data.public_repos === 'number') {
+            const ovEl = document.getElementById('dash-gh-repos-ov');
+            const reposEl = document.getElementById('dash-gh-repos');
+            const subEl = document.getElementById('dash-gh-sub');
+            const badgeEl = document.getElementById('dash-gh-badge');
+            const followersWrap = document.getElementById('dash-gh-followers-wrap');
+            const followersEl = document.getElementById('dash-gh-followers');
+            if (ovEl) ovEl.textContent = data.public_repos;
+            if (reposEl) reposEl.textContent = data.public_repos;
+            if (subEl) subEl.textContent = 'Synced via GitHub API';
+            if (badgeEl) badgeEl.textContent = 'Live';
+            if (followersWrap && followersEl && typeof data.followers === 'number') {
+              followersEl.textContent = data.followers;
+              followersWrap.style.display = 'block';
+            }
+          }
+        })
+        .catch(() => { /* Graceful static fallback */ });
+    })();
 
     // -------------------------------------------------------------
     // 8. 3-Second Precision Skeleton Screen Loader Controller
