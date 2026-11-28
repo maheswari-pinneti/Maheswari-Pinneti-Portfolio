@@ -40,7 +40,6 @@ export const SkillsFilter: React.FC<SkillsFilterProps> = ({ skills }) => {
       <div className="skills-grid">
         {filtered.map(skill => (
           <div key={skill.id} className="skill-card">
-            <div className="skill-icon-wrap">{skill.icon}</div>
             <div className="skill-info">
               <h4>{skill.name}</h4>
               <span>{skill.level}</span>

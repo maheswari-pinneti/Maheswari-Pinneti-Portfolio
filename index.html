@@ -1170,17 +1170,20 @@
     .skill-info span { font-size: 0.7rem; color: var(--text-dim); }
 
     /* Projects */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-    .project-card {
-      background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 20px;
-      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    @media (min-width: 960px) {
+      .project-card-featured { grid-column: span 2; }
     }
-    .project-card:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.4); }
+    .project-card {
+      background: var(--bg-card); border: 1px solid var(--bg-card-border); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .project-card:hover { border-color: rgba(255, 255, 255, 0.2); background: #141418; }
     .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
     .project-card-badge {
       display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
-      border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      border-radius: 6px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .badge-powerbi { background: rgba(242, 200, 17, 0.15); color: #facc15; border: 1px solid rgba(242, 200, 17, 0.3); }
@@ -1456,6 +1459,15 @@
       .skeleton-main { padding: 16px 20px; }
       .skeleton-hero-grid { grid-template-columns: 1fr; }
       .skeleton-bento-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
@@ -2348,10 +2360,10 @@
     <!-- Education & Academic Background Section -->
     <section id="education">
       <div class="section-header">
-        <div class="section-eyebrow">Academic Foundations</div>
-        <h2 class="section-title">Education & Qualifications</h2>
-        <p style="color: var(--text-muted); margin-top: 8px;">
-          Formal degrees and academic track record in Computer Science and Engineering.
+        <div class="section-eyebrow">06 / Education</div>
+        <h2 class="section-title">Academic Background</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Formal degrees and coursework in Computer Science and Engineering.
         </p>
       </div>
 
@@ -2466,10 +2478,10 @@
     <!-- Volunteering & Community Leadership Section -->
     <section id="volunteering">
       <div class="section-header">
-        <div class="section-eyebrow">Social Impact & Community</div>
-        <h2 class="section-title">Volunteering & Leadership</h2>
-        <p style="color: var(--text-muted); margin-top: 8px;">
-          Grassroots leadership driving rural education, women's empowerment, healthcare camps, and environmental sustainability.
+        <div class="section-eyebrow">07 / Community</div>
+        <h2 class="section-title">Volunteering & NSS</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Community service supporting rural education, healthcare camps, and environmental initiatives.
         </p>
       </div>
 
@@ -2515,10 +2527,10 @@
     <!-- Research Publications Section -->
     <section id="publications">
       <div class="section-header">
-        <div class="section-eyebrow">Academic Research</div>
-        <h2 class="section-title">Publications & Research Papers</h2>
-        <p style="color: var(--text-muted); margin-top: 8px;">
-          Peer-reviewed research published in the International Advanced Research Journal in Science, Engineering and Technology (IARJSET).
+        <div class="section-eyebrow">08 / Research</div>
+        <h2 class="section-title">Publications</h2>
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Peer-reviewed papers published in the International Advanced Research Journal in Science, Engineering and Technology (IARJSET).
         </p>
       </div>
 
@@ -2594,10 +2606,10 @@
     <!-- Licenses & Certifications Section -->
     <section id="certifications">
       <div class="section-header">
-        <div class="section-eyebrow">Verified Credentials</div>
+        <div class="section-eyebrow">09 / Credentials</div>
         <h2 class="section-title">Licenses & Certifications</h2>
-        <p style="color: var(--text-muted); margin-top: 8px;">
-          Industry-accredited certifications across Salesforce, Agentic AI, Cloud, Deep Learning, and Web Engineering.
+        <p style="color: var(--text-muted); margin-top: 6px; font-size: 0.94rem;">
+          Verified credentials across Salesforce, Agentic AI, Cloud, Deep Learning, and Web Engineering.
         </p>
       </div>
 
@@ -2972,7 +2984,6 @@
         const div = document.createElement('div');
         div.className = 'skill-card';
         div.innerHTML = `
-          <div class="skill-icon-wrap">${skill.icon}</div>
           <div class="skill-info">
             <h4>${skill.name}</h4>
             <span>${skill.level}</span>
@@ -3115,12 +3126,12 @@
 
     function getCategoryBadge(cat) {
       switch(cat) {
-        case 'powerbi': return `<span class="project-card-badge badge-powerbi">📊 Power BI</span>`;
-        case 'aiml': return `<span class="project-card-badge badge-aiml">🧠 AI / ML</span>`;
-        case 'salesforce': return `<span class="project-card-badge badge-salesforce">⚡ Salesforce</span>`;
-        case 'frontend': return `<span class="project-card-badge badge-frontend">⚛️ Frontend</span>`;
-        case 'wordpress': return `<span class="project-card-badge badge-wordpress">🌐 WordPress</span>`;
-        default: return `<span class="project-card-badge badge-backend">🛠️ Tech</span>`;
+        case 'powerbi': return `<span class="project-card-badge badge-powerbi">Power BI</span>`;
+        case 'aiml': return `<span class="project-card-badge badge-aiml">AI / ML</span>`;
+        case 'salesforce': return `<span class="project-card-badge badge-salesforce">Salesforce</span>`;
+        case 'frontend': return `<span class="project-card-badge badge-frontend">Frontend</span>`;
+        case 'wordpress': return `<span class="project-card-badge badge-wordpress">WordPress</span>`;
+        default: return `<span class="project-card-badge badge-backend">Engineering</span>`;
       }
     }
 
@@ -3128,30 +3139,30 @@
       if (!projectsGrid) return;
       projectsGrid.innerHTML = "";
       const filtered = filter === "all" ? projectsData : projectsData.filter(p => p.category === filter);
-      filtered.forEach(p => {
+      filtered.forEach((p, idx) => {
         const card = document.createElement('div');
-        card.className = 'project-card';
+        card.className = idx === 0 && filter === 'all' ? 'project-card project-card-featured' : 'project-card';
         const tagsHtml = p.tags.map(t => `<span class="pill-tag">${t}</span>`).join('');
         const badgeHtml = getCategoryBadge(p.category);
         const paperHtml = p.paperUrl ? `
           <a href="${p.paperUrl}" target="_blank" rel="noreferrer" class="btn-secondary" style="font-size: 0.8rem; padding: 7px 12px; margin-top: 8px; display: inline-flex; width: 100%; justify-content: center; gap: 4px;">
-            <span>📄 Read Paper (IARJSET)</span> <span>↗</span>
+            <span>Read Paper (IARJSET)</span> <span>↗</span>
           </a>
         ` : '';
 
         card.innerHTML = `
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <span style="font-size: 1.8rem;">${p.icon}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
               ${badgeHtml}
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim);">0${idx + 1}</span>
             </div>
-            <h3 style="color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.35;">${p.title}</h3>
+            <h3 style="color: #fafafa; font-size: 1.15rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em;">${p.title}</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-top: 8px;">${p.description}</p>
           </div>
           <div style="margin-top: 18px;">
             <div class="project-tags">${tagsHtml}</div>
             <a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="btn-github">
-              <span>View Code on GitHub</span> <span>↗</span>
+              <span>View on GitHub</span> <span>↗</span>
             </a>
             ${paperHtml}
           </div>
