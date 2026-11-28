@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { ProfileCard3D } from './components/ProfileCard3D';
 import { SkillsFilter } from './components/SkillsFilter';
+import { LucideIcon } from './components/LucideIcon';
 import { fetchProfileData, defaultProfileData } from './services/wpApi';
 import { WordPressProfilePayload } from './types/portfolio';
 
@@ -224,68 +225,68 @@ export const App: React.FC = () => {
 
         <ul className="sidebar-nav">
           <li>
-            <a href="#about" className="sidebar-link active" data-tooltip="About & 3D Card" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">👤</span>
-              <span className="sidebar-link-label">About Profile</span>
+            <a href="#about" className="sidebar-link active" data-tooltip="About" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="user" /></span>
+              <span className="sidebar-link-label">About</span>
             </a>
           </li>
           <li>
-            <a href="#profile-dossier" className="sidebar-link" data-tooltip="Profile Dossier" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📋</span>
-              <span className="sidebar-link-label">Profile Dossier</span>
+            <a href="#profile-dossier" className="sidebar-link" data-tooltip="Overview" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="layout-grid" /></span>
+              <span className="sidebar-link-label">Overview</span>
             </a>
           </li>
           <li>
-            <a href="#pillars" className="sidebar-link" data-tooltip="Core Capabilities" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">🌐</span>
-              <span className="sidebar-link-label">Capabilities</span>
+            <a href="#pillars" className="sidebar-link" data-tooltip="Focus Areas" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="layers" /></span>
+              <span className="sidebar-link-label">Focus Areas</span>
             </a>
           </li>
           <li>
-            <a href="#skills" className="sidebar-link" data-tooltip="Tech Stack & Skills" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">⚡</span>
-              <span className="sidebar-link-label">Tech Stack</span>
+            <a href="#skills" className="sidebar-link" data-tooltip="Skills & Tools" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="code-2" /></span>
+              <span className="sidebar-link-label">Skills & Tools</span>
             </a>
           </li>
           <li>
-            <a href="#projects" className="sidebar-link" data-tooltip="GitHub Projects" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">💻</span>
-              <span className="sidebar-link-label">GitHub Projects</span>
+            <a href="#projects" className="sidebar-link" data-tooltip="Projects" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="folder-git-2" /></span>
+              <span className="sidebar-link-label">Projects</span>
             </a>
           </li>
           <li>
-            <a href="#experience" className="sidebar-link" data-tooltip="Career Journey" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">💼</span>
+            <a href="#experience" className="sidebar-link" data-tooltip="Experience" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="briefcase" /></span>
               <span className="sidebar-link-label">Experience</span>
             </a>
           </li>
           <li>
-            <a href="#education" className="sidebar-link" data-tooltip="Education & Degrees" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">🎓</span>
+            <a href="#education" className="sidebar-link" data-tooltip="Education" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="graduation-cap" /></span>
               <span className="sidebar-link-label">Education</span>
             </a>
           </li>
           <li>
-            <a href="#volunteering" className="sidebar-link" data-tooltip="Volunteering & Impact" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">🤝</span>
+            <a href="#volunteering" className="sidebar-link" data-tooltip="Volunteering" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="users" /></span>
               <span className="sidebar-link-label">Volunteering</span>
             </a>
           </li>
           <li>
-            <a href="#publications" className="sidebar-link" data-tooltip="Research Papers" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📚</span>
+            <a href="#publications" className="sidebar-link" data-tooltip="Publications" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="book-open" /></span>
               <span className="sidebar-link-label">Publications</span>
             </a>
           </li>
           <li>
-            <a href="#certifications" className="sidebar-link" data-tooltip="Verified Certifications" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📜</span>
+            <a href="#certifications" className="sidebar-link" data-tooltip="Certifications" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="award" /></span>
               <span className="sidebar-link-label">Certifications</span>
             </a>
           </li>
           <li>
-            <a href="#contact" className="sidebar-link" data-tooltip="Contact & Connect" onClick={() => setIsMobileOpen(false)}>
-              <span className="sidebar-link-icon">📬</span>
+            <a href="#contact" className="sidebar-link" data-tooltip="Contact" onClick={() => setIsMobileOpen(false)}>
+              <span className="sidebar-link-icon"><LucideIcon name="mail" /></span>
               <span className="sidebar-link-label">Contact</span>
             </a>
           </li>
@@ -293,9 +294,9 @@ export const App: React.FC = () => {
 
         <div className="sidebar-footer">
           <div className="sidebar-social-row">
-            <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="GitHub">🐙</a>
-            <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="LinkedIn">💼</a>
-            <a href="mailto:pinnetimaheswari17@gmail.com" className="sidebar-social-link" title="Email">✉️</a>
+            <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="GitHub"><LucideIcon name="github" size={15} /></a>
+            <a href="https://linkedin.com/in/maheswari-pinneti" target="_blank" rel="noreferrer" className="sidebar-social-link" title="LinkedIn"><LucideIcon name="linkedin" size={15} /></a>
+            <a href="mailto:pinnetimaheswari17@gmail.com" className="sidebar-social-link" title="Email"><LucideIcon name="mail" size={15} /></a>
           </div>
         </div>
       </aside>
@@ -310,18 +311,12 @@ export const App: React.FC = () => {
             </a>
 
             <nav className="dashboard-breadcrumb" aria-label="Breadcrumb Trail">
-              <a href="#about" className="crumb-link" title="Dashboard Overview">
-                <span>🏠</span>
-                <span>Dashboard</span>
-              </a>
-              <span className="crumb-sep" aria-hidden="true">/</span>
-              <a href="#profile-dossier" className="crumb-link" title="Engineering Profile Dossier">
-                <span>Profile</span>
+              <a href="#about" className="crumb-link" title="Portfolio Home">
+                <span>Portfolio</span>
               </a>
               <span className="crumb-sep" aria-hidden="true">/</span>
               <span className="crumb-current">
                 <span>Maheswari Pinneti</span>
-                <span className="crumb-vtag">Full Stack & AI</span>
               </span>
             </nav>
           </div>
@@ -330,24 +325,24 @@ export const App: React.FC = () => {
           <div className="dashboard-header-right">
             <div className="status-badge" style={{ padding: '5px 12px', fontSize: '0.76rem' }}>
               <span className="status-dot"></span>
-              <span>Open to Roles</span>
+              <span>Open to roles</span>
             </div>
             <button
               id="header-flip-btn"
               className="header-action-btn"
-              title="Flip 3D Profile Card"
+              title="Flip Profile Card"
               onClick={() => setIsCardFlipped(!isCardFlipped)}
             >
-              <span>🔄</span>
-              <span className="header-btn-text">Flip 3D Card</span>
+              <LucideIcon name="rotate-cw" size={14} />
+              <span className="header-btn-text">Flip Card</span>
             </button>
             <a href="https://github.com/maheswari-pinneti" target="_blank" rel="noreferrer" className="header-action-btn" title="GitHub Profile">
-              <span>🐙</span>
+              <LucideIcon name="github" size={14} />
               <span className="header-btn-text">GitHub</span>
             </a>
             <a href="#contact" className="header-action-btn btn-header-cta">
-              <span>✉️</span>
-              <span>Get In Touch</span>
+              <LucideIcon name="mail" size={14} />
+              <span>Contact</span>
             </a>
           </div>
         </header>
@@ -601,37 +596,37 @@ export const App: React.FC = () => {
 
           <div className="pillars-grid">
             <div className="pillar-card">
-              <div className="pillar-icon">⚛️</div>
+              <div className="pillar-icon"><LucideIcon name="code-2" size={18} /></div>
               <h3>Frontend & React Architecture</h3>
               <p>Scalable web applications with React.js, TypeScript, Material UI, Redux Toolkit, and React Query client caching.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">⚡</div>
+              <div className="pillar-icon"><LucideIcon name="zap" size={18} /></div>
               <h3>Salesforce & CRM Engineering</h3>
               <p>Custom Lightning Web Components (LWC), Apex triggers, SOQL queries, and automated CRM business workflows.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">🧠</div>
+              <div className="pillar-icon"><LucideIcon name="cpu" size={18} /></div>
               <h3>AI / Machine Learning & Vision</h3>
               <p>Deep learning models (LSTM, CNN) for facial forgery detection, medical X-ray classification, and GenAI chatbot systems.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">📊</div>
+              <div className="pillar-icon"><LucideIcon name="layout-grid" size={18} /></div>
               <h3>Power BI & Business Analytics</h3>
               <p>Executive HR & Workforce intelligence dashboards with DAX measures, Star Schema modeling, and Power Query ETL.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">🌐</div>
+              <div className="pillar-icon"><LucideIcon name="layers" size={18} /></div>
               <h3>WordPress & Headless CMS</h3>
               <p>Bespoke themes, custom React Gutenberg blocks, and decoupled REST API architectures for high performance.</p>
             </div>
 
             <div className="pillar-card">
-              <div className="pillar-icon">🛡️</div>
+              <div className="pillar-icon"><LucideIcon name="award" size={18} /></div>
               <h3>Enterprise RBAC Systems</h3>
               <p>Multi-tier Role-Based Access Control systems tailored for Admin, HR, Manager, Team Lead, and Employee roles.</p>
             </div>
